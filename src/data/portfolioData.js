@@ -5,7 +5,7 @@
 
 export const PROFILE = {
   name: 'Swapnil Sahu',
-  brand: 'swapnil.dev',
+  brand: 'swapnilsahu.dev',
   role: 'Full Stack Software Developer',
   availability: 'Open to Full Stack & React Roles',
   headlinePrefix: 'Building reliable, full-stack',
@@ -120,7 +120,7 @@ export const PROJECTS = [
     ],
     outcome: 'Clean Vite production build, zero ESLint errors, and responsive layout across desktop and mobile.',
     stack: ['React', 'JavaScript', 'Vite', 'Motion', 'CSS3'],
-    repoUrl: 'https://github.com/Swapnil222',
+    repoUrl: 'https://github.com/Swapnil222/fullstack-portfolio',
     demoUrl: '#top',
   },
   {
@@ -186,7 +186,7 @@ export const PROJECTS = [
     ],
     outcome: 'Active full-stack engineering project strengthening backend architecture and system design.',
     stack: ['React', 'Node.js', 'Express.js', 'MongoDB Atlas', 'Mongoose'],
-    repoUrl: 'https://github.com/Swapnil222',
+    repoUrl: null,
     demoUrl: null,
   },
 ]
