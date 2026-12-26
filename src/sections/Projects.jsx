@@ -14,7 +14,7 @@ const PROJECT_ICONS = {
 
 const Projects = () => {
   const [selectedCategory, setSelectedCategory] = useState('All')
-  const [expandedId, setExpandedId] = useState('developer-portfolio')
+  const [expandedId, setExpandedId] = useState(null)
 
   const filteredProjects =
     selectedCategory === 'All'
