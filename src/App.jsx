@@ -1,4 +1,5 @@
 import Navigation from './components/Navigation'
+import ScrollProgress from './components/ui/ScrollProgress'
 import Hero from './sections/Hero'
 import About from './sections/About'
 import TechnicalExpertise from './sections/TechnicalExpertise'
@@ -11,10 +12,14 @@ import { PROFILE } from './data/portfolioData'
 const App = () => {
   return (
     <div className="app">
+      <a href="#main-content" className="skip-link">
+        Skip to main content
+      </a>
+      <ScrollProgress />
       <div className="bg-grid" aria-hidden="true" />
       <Navigation />
 
-      <main>
+      <main id="main-content">
         <Hero />
         <About />
         <TechnicalExpertise />

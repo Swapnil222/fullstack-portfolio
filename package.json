@@ -1,12 +1,13 @@
 {
-  "name": "senior-portfolio",
+  "name": "fullstack-portfolio",
   "version": "1.0.0",
-  "description": "Premium dark futuristic portfolio for Senior Software Engineer",
+  "description": "Full Stack Software Developer portfolio built with React, Vite, and Motion",
   "private": true,
   "scripts": {
     "dev": "vite",
     "build": "vite build",
     "lint": "eslint .",
+    "test": "node --test tests/*.test.mjs",
     "preview": "vite preview"
   },
   "dependencies": {

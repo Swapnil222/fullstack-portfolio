@@ -1,20 +1,45 @@
-# React Developer Portfolio
+# Full Stack Portfolio — Swapnil Sahu
 
-A modern, dark-themed developer portfolio built with **React 19**, **Vite**, **Motion**, and **Lucide Icons**. Designed to showcase frontend architecture, case-study projects, and clean engineering practices for recruiters and hiring teams.
+A modern, dark-themed developer portfolio built with **React 19**, **Vite 5**, **Motion**, and **Lucide Icons**. Designed with clean component architecture, centralized verified data, accessibility support, and automated data-integrity checks.
 
-## Highlights
+![Full Stack Portfolio Preview](docs/preview.png)
 
-- **Data-Driven Architecture:** All personal details, skills, projects, experience, and principles live in `src/data/portfolioData.js` for fast customization.
-- **Interactive Project Showcase:** Category filtering (`All`, `Frontend`, `Full Stack`) with expandable architecture & engineering-decision drawers.
-- **Modern UI & Accessibility:** Sticky glassmorphic navbar with active scroll-spy, responsive mobile drawer, one-click copy-email feedback, semantic HTML landmarks, and `prefers-reduced-motion` support.
+## Key Features
+
+- **Data-Driven Architecture:** All profile metadata, skills, projects, experience, and engineering principles live in [`src/data/portfolioData.js`](src/data/portfolioData.js) for clean separation from UI components.
+- **Interactive Hero & Project Showcase:** Switchable Hero code/architecture tabs (`developer.js` / `architecture.js`), 5-project showcase roadmap, category filtering with live counts, and expandable architecture decision drawers.
+- **Scroll Progress & Navigation:** Top reading progress indicator, sticky scroll-spy navbar, Escape-accessible mobile menu drawer, and one-click email copy feedback.
+- **Accessibility & Quality:** Skip-to-content link, semantic landmarks (`header`, `main`, `section`, `footer`), visible focus rings, `prefers-reduced-motion` support, ESLint, and Node built-in unit tests.
 
 ## Tech Stack
 
-- **Framework:** React 19
-- **Build Tool:** Vite 5
-- **Animations:** Motion (`motion/react`)
-- **Icons:** Lucide React (`lucide-react`) + custom SVG social marks
-- **Linting:** ESLint (`eslint-plugin-react`)
+- **Frontend:** React 19, JavaScript (ES6+), CSS3 Design Tokens, Motion (`motion/react`), Lucide Icons
+- **Tooling & Quality:** Vite 5, ESLint (`eslint-plugin-react`), Node Test Runner (`node:test`)
+
+## Project Structure
+
+```text
+├── docs/
+│   └── preview.png               # Portfolio screenshot for README
+├── src/
+│   ├── components/
+│   │   ├── Navigation.jsx        # Sticky scroll-spy navbar & mobile drawer
+│   │   └── ui/
+│   │       ├── GlowCircle.jsx    # Ambient hero glow backdrop
+│   │       ├── ScrollProgress.jsx# Top scroll reading progress bar
+│   │       └── SocialIcons.jsx   # Inline accessible GitHub/LinkedIn SVGs
+│   ├── data/
+│   │   └── portfolioData.js      # Centralized verified portfolio content
+│   ├── sections/                 # Hero, About, TechnicalExpertise, Projects, Experience, Principles, Contact
+│   ├── App.jsx
+│   ├── index.css
+│   └── main.jsx
+├── tests/
+│   └── portfolioData.test.mjs    # Automated content & placeholder integrity tests
+├── index.html
+├── package.json
+└── vite.config.js
+```
 
 ## Getting Started
 
@@ -22,20 +47,19 @@ A modern, dark-themed developer portfolio built with **React 19**, **Vite**, **M
 # Install dependencies
 npm install
 
-# Start local development server
+# Start local dev server
 npm run dev
 
-# Build for production
-npm run build
+# Run data integrity tests
+npm test
 
-# Run linter
+# Run ESLint
 npm run lint
+
+# Build production bundle
+npm run build
 ```
 
-## Customization
+## Deploying Live
 
-Edit `src/data/portfolioData.js` to update:
-- Your name, role, bio, email, and GitHub / LinkedIn URLs (`PROFILE`)
-- Technical skills (`TECH_GROUPS`)
-- Featured projects and case studies (`PROJECTS`)
-- Experience timeline (`EXPERIENCE`)
+Because `vite.config.js` sets `base: './'`, the built `dist/` folder deploys cleanly to **Vercel**, **Netlify**, or **GitHub Pages** without path issues.

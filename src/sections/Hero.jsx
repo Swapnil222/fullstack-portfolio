@@ -1,10 +1,18 @@
+import { useState } from 'react'
 import { motion } from 'motion/react'
-import { ArrowRight, Sparkles, Terminal } from 'lucide-react'
+import { ArrowRight, Layers, Sparkles, Terminal } from 'lucide-react'
 import GlowCircle from '../components/ui/GlowCircle'
 import { GitHubIcon } from '../components/ui/SocialIcons'
 import { HERO_HIGHLIGHTS, PROFILE } from '../data/portfolioData'
 
+const CODE_TABS = [
+  { id: 'profile', label: 'developer.js', icon: Terminal },
+  { id: 'architecture', label: 'architecture.js', icon: Layers },
+]
+
 const Hero = () => {
+  const [activeTab, setActiveTab] = useState('profile')
+
   return (
     <section id="top" className="hero">
       <div className="container hero-grid">
@@ -73,10 +81,27 @@ const Hero = () => {
                 <span className="dot dot--yellow" />
                 <span className="dot dot--green" />
               </div>
-              <span className="code-filename">
-                <Terminal size={13} />
-                developer.config.js
-              </span>
+
+              <div className="code-tabs" role="tablist" aria-label="Developer snippet view">
+                {CODE_TABS.map((tab) => {
+                  const TabIcon = tab.icon
+                  const isActive = activeTab === tab.id
+                  return (
+                    <button
+                      key={tab.id}
+                      type="button"
+                      role="tab"
+                      aria-selected={isActive}
+                      className={`code-tab ${isActive ? 'code-tab--active' : ''}`}
+                      onClick={() => setActiveTab(tab.id)}
+                    >
+                      <TabIcon size={12} />
+                      <span>{tab.label}</span>
+                    </button>
+                  )
+                })}
+              </div>
+
               <span className="code-tag">
                 <Sparkles size={12} />
                 Full Stack
@@ -84,19 +109,38 @@ const Hero = () => {
             </div>
 
             <pre className="code-body">
-              <code>
-                <span className="tok-kw">export const</span>{' '}
-                <span className="tok-var">developer</span> = {'{\n'}
-                {'  '}name: <span className="tok-str">&quot;{PROFILE.name}&quot;</span>,{'\n'}
-                {'  '}role: <span className="tok-str">&quot;{PROFILE.role}&quot;</span>,{'\n'}
-                {'  '}stack: [<span className="tok-str">&quot;React&quot;</span>,{' '}
-                <span className="tok-str">&quot;Node.js&quot;</span>,{' '}
-                <span className="tok-str">&quot;Express&quot;</span>,{' '}
-                <span className="tok-str">&quot;MongoDB&quot;</span>],{'\n'}
-                {'  '}showcaseProgress: <span className="tok-num">&quot;1 / 5 projects&quot;</span>,{'\n'}
-                {'  '}openToWork: <span className="tok-bool">true</span>,{'\n'}
-                {'}'}
-              </code>
+              {activeTab === 'profile' ? (
+                <code>
+                  <span className="tok-kw">export const</span>{' '}
+                  <span className="tok-var">developer</span> = {'{\n'}
+                  {'  '}name: <span className="tok-str">&quot;{PROFILE.name}&quot;</span>,{'\n'}
+                  {'  '}role: <span className="tok-str">&quot;{PROFILE.role}&quot;</span>,{'\n'}
+                  {'  '}stack: [<span className="tok-str">&quot;React&quot;</span>,{' '}
+                  <span className="tok-str">&quot;Node.js&quot;</span>,{' '}
+                  <span className="tok-str">&quot;Express&quot;</span>,{' '}
+                  <span className="tok-str">&quot;MongoDB&quot;</span>],{'\n'}
+                  {'  '}showcaseProgress:{' '}
+                  <span className="tok-num">&quot;1 / 5 projects&quot;</span>,{'\n'}
+                  {'  '}openToWork: <span className="tok-bool">true</span>,{'\n'}
+                  {'}'}
+                </code>
+              ) : (
+                <code>
+                  <span className="tok-kw">export const</span>{' '}
+                  <span className="tok-var">architecture</span> = {'{\n'}
+                  {'  '}frontend:{' '}
+                  <span className="tok-str">&quot;React.js · Redux · Material UI&quot;</span>,{'\n'}
+                  {'  '}backendFlow:{' '}
+                  <span className="tok-str">&quot;Routes -&gt; Controllers -&gt; Services&quot;</span>,
+                  {'\n'}
+                  {'  '}dataLayer:{' '}
+                  <span className="tok-str">&quot;MongoDB Atlas · Mongoose&quot;</span>,{'\n'}
+                  {'  '}workflow: [<span className="tok-str">&quot;Git&quot;</span>,{' '}
+                  <span className="tok-str">&quot;Postman&quot;</span>,{' '}
+                  <span className="tok-str">&quot;Jira&quot;</span>],{'\n'}
+                  {'}'}
+                </code>
+              )}
             </pre>
 
             <div className="code-card-footer">

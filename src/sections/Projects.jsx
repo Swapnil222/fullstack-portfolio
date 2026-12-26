@@ -6,6 +6,12 @@ import { PROJECTS } from '../data/portfolioData'
 
 const CATEGORIES = ['All', 'Frontend', 'Full Stack']
 
+const ROADMAP_STEPS = [
+  { step: '01', label: 'Full Stack Portfolio', state: 'Live' },
+  { step: '02', label: 'STMS (Node + MongoDB)', state: 'Building' },
+  { step: '03–05', label: 'Upcoming Full Stack Builds', state: 'Planned' },
+]
+
 const PROJECT_ICONS = {
   'developer-portfolio': Rocket,
   'rtms-project': Database,
@@ -16,6 +22,11 @@ const PROJECT_ICONS = {
 const Projects = () => {
   const [selectedCategory, setSelectedCategory] = useState('All')
   const [expandedId, setExpandedId] = useState(null)
+
+  const getCategoryCount = (category) =>
+    category === 'All'
+      ? PROJECTS.length
+      : PROJECTS.filter((project) => project.category === category).length
 
   const filteredProjects =
     selectedCategory === 'All'
@@ -45,6 +56,26 @@ const Projects = () => {
           </p>
         </div>
 
+        <div className="roadmap-strip" aria-label="5-project showcase roadmap">
+          {ROADMAP_STEPS.map((item) => (
+            <div key={item.step} className="roadmap-step">
+              <span className="roadmap-num">{item.step}</span>
+              <span className="roadmap-name">{item.label}</span>
+              <span
+                className={`roadmap-state ${
+                  item.state === 'Live'
+                    ? 'roadmap-state--live'
+                    : item.state === 'Building'
+                      ? 'roadmap-state--building'
+                      : ''
+                }`}
+              >
+                {item.state}
+              </span>
+            </div>
+          ))}
+        </div>
+
         <div className="filter-bar" role="tablist" aria-label="Filter projects by category">
           {CATEGORIES.map((category) => (
             <button
@@ -55,7 +86,8 @@ const Projects = () => {
               className={`filter-btn ${selectedCategory === category ? 'filter-btn--active' : ''}`}
               onClick={() => setSelectedCategory(category)}
             >
-              {category}
+              <span>{category}</span>
+              <span className="filter-count">{getCategoryCount(category)}</span>
             </button>
           ))}
         </div>

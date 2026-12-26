@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { AnimatePresence, motion } from 'motion/react'
 import { Menu, X, ArrowUpRight } from 'lucide-react'
 import { PROFILE } from '../data/portfolioData'
 
@@ -33,6 +34,17 @@ const Navigation = () => {
     window.addEventListener('scroll', handleScroll, { passive: true })
     return () => window.removeEventListener('scroll', handleScroll)
   }, [])
+
+  useEffect(() => {
+    if (!mobileOpen) return undefined
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        setMobileOpen(false)
+      }
+    }
+    window.addEventListener('keydown', handleKeyDown)
+    return () => window.removeEventListener('keydown', handleKeyDown)
+  }, [mobileOpen])
 
   const handleLinkClick = () => {
     setMobileOpen(false)
@@ -85,29 +97,38 @@ const Navigation = () => {
         </div>
       </div>
 
-      {mobileOpen && (
-        <nav className="mobile-drawer" aria-label="Mobile Navigation">
-          {NAV_ITEMS.map((item) => (
+      <AnimatePresence>
+        {mobileOpen && (
+          <motion.nav
+            className="mobile-drawer"
+            aria-label="Mobile Navigation"
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: 'auto' }}
+            exit={{ opacity: 0, height: 0 }}
+            transition={{ duration: 0.2 }}
+          >
+            {NAV_ITEMS.map((item) => (
+              <a
+                key={item.id}
+                href={`#${item.id}`}
+                className={`mobile-link ${activeId === item.id ? 'mobile-link--active' : ''}`}
+                onClick={handleLinkClick}
+              >
+                {item.label}
+              </a>
+            ))}
             <a
-              key={item.id}
-              href={`#${item.id}`}
-              className={`mobile-link ${activeId === item.id ? 'mobile-link--active' : ''}`}
+              href={PROFILE.githubUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="mobile-link"
               onClick={handleLinkClick}
             >
-              {item.label}
+              GitHub Profile
             </a>
-          ))}
-          <a
-            href={PROFILE.githubUrl}
-            target="_blank"
-            rel="noreferrer"
-            className="mobile-link"
-            onClick={handleLinkClick}
-          >
-            GitHub Profile
-          </a>
-        </nav>
-      )}
+          </motion.nav>
+        )}
+      </AnimatePresence>
     </header>
   )
 }
