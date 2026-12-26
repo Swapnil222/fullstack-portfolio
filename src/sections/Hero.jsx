@@ -79,7 +79,7 @@ const Hero = () => {
               </span>
               <span className="code-tag">
                 <Sparkles size={12} />
-                React 19
+                Full Stack
               </span>
             </div>
 
@@ -90,9 +90,9 @@ const Hero = () => {
                 {'  '}name: <span className="tok-str">&quot;{PROFILE.name}&quot;</span>,{'\n'}
                 {'  '}role: <span className="tok-str">&quot;{PROFILE.role}&quot;</span>,{'\n'}
                 {'  '}stack: [<span className="tok-str">&quot;React&quot;</span>,{' '}
-                <span className="tok-str">&quot;JS&quot;</span>,{' '}
-                <span className="tok-str">&quot;Vite&quot;</span>,{' '}
-                <span className="tok-str">&quot;CSS&quot;</span>],{'\n'}
+                <span className="tok-str">&quot;Node.js&quot;</span>,{' '}
+                <span className="tok-str">&quot;Express&quot;</span>,{' '}
+                <span className="tok-str">&quot;MongoDB&quot;</span>],{'\n'}
                 {'  '}showcaseProgress: <span className="tok-num">&quot;1 / 5 projects&quot;</span>,{'\n'}
                 {'  '}openToWork: <span className="tok-bool">true</span>,{'\n'}
                 {'}'}

@@ -1,94 +1,101 @@
 /**
  * Central portfolio content configuration.
- * Update your personal details, project links, and experience here
- * without touching component JSX.
+ * Contains only verified background details and active project work.
  */
 
 export const PROFILE = {
-  name: 'Swapnil',
+  name: 'Swapnil Sahu',
   brand: 'swapnil.dev',
-  role: 'React & Frontend Developer',
-  availability: 'Open to React & Frontend Roles',
-  headlinePrefix: 'Building fast, modern',
-  headlineAccent: 'React interfaces',
-  headlineSuffix: 'with clean architecture.',
-  bio: 'Frontend engineer focused on React, modern JavaScript, responsive design systems, and maintainable UI architecture that turns complex ideas into crisp user experiences.',
+  role: 'Full Stack Software Developer',
+  availability: 'Open to Full Stack & React Roles',
+  headlinePrefix: 'Building reliable, full-stack',
+  headlineAccent: 'JavaScript & React',
+  headlineSuffix: 'web applications.',
+  bio: 'Full Stack Software Developer experienced in React.js, JavaScript (ES6+), Node.js, Express.js, and MongoDB—focused on clean UI architecture, API integration, and maintainable systems.',
   location: 'India · Remote Ready',
   email: 'swapnilsahu622@gmail.com',
   githubUrl: 'https://github.com/Swapnil222',
   githubHandle: 'github.com/Swapnil222',
-  linkedinUrl: 'https://linkedin.com/in/your-handle',
-  linkedinHandle: 'linkedin.com/in/your-handle',
+  linkedinUrl: '',
+  linkedinHandle: '',
   roadmapLabel: 'Project 01 of 05 · Portfolio Showcase',
 }
 
 export const HERO_HIGHLIGHTS = [
-  { label: 'Focus', value: 'React 19 + Modern UI' },
-  { label: 'Build Goal', value: '5 Showcase Projects' },
-  { label: 'Approach', value: 'Clean, Accessible Code' },
+  { label: 'Primary Stack', value: 'React · Node · MongoDB' },
+  { label: 'Language', value: 'JavaScript (ES6+)' },
+  { label: 'Current Focus', value: 'Backend Architecture' },
 ]
 
 export const ABOUT_DATA = {
   summary:
-    'I enjoy crafting responsive, intuitive web applications in React—balancing visual polish with predictable component state and clean, modular code.',
+    'I build responsive React interfaces and full-stack JavaScript applications, combining practical production experience with structured backend architecture.',
   story: [
-    'My focus is frontend engineering with React: breaking interfaces into reusable components, keeping state easy to reason about, and sweating the small UI details like keyboard focus, responsive spacing, and smooth motion.',
-    'This portfolio is Project #1 in my 5-project developer showcase series—built to demonstrate clean React component design, accessible semantics, and production-ready project structure on GitHub.',
+    'In my professional work, I have built and maintained dynamic React.js interfaces, reusable functional components, and cross-device responsive layouts while collaborating with backend teams on smooth data integration.',
+    'Alongside my professional experience, I am actively building full-stack projects with Node.js, Express.js, and MongoDB Atlas—focusing on clean separation of concerns (Routes → Controllers → Services → Data Layer), API design, and Git workflows.',
   ],
   pillars: [
     {
-      title: 'Component Architecture',
-      detail: 'Data-driven UI components separated cleanly from content and styling.',
+      title: 'Reusable React Architecture',
+      detail: 'Modular functional components, clean state flow, and responsive cross-device UIs.',
     },
     {
-      title: 'Responsive & Accessible',
-      detail: 'Mobile-first layouts, keyboard navigation, and reduced-motion support.',
+      title: 'Full-Stack Integration',
+      detail: 'REST API design and frontend-backend integration with Node.js, Express.js, and MongoDB.',
     },
     {
-      title: 'Git & Shipping Mindset',
-      detail: 'Version-controlled workflows, linting, and fast Vite production builds.',
+      title: 'Engineering Discipline',
+      detail: 'Version control with Git/GitHub/GitLab, Postman API testing, and Jira workflows.',
     },
   ],
-  coreTags: ['React 19', 'JavaScript (ES2023)', 'HTML5 & Modern CSS', 'Motion', 'Vite', 'Git & GitHub'],
+  coreTags: [
+    'JavaScript (ES6+)',
+    'React.js',
+    'Redux',
+    'Node.js',
+    'Express.js',
+    'MongoDB & Mongoose',
+    'Material UI',
+    'Git & Postman',
+  ],
 }
 
 export const TECH_GROUPS = [
   {
     id: 'frontend',
-    title: 'Frontend & React',
-    subtitle: 'UI architecture, state & interactivity',
+    title: 'Frontend Development',
+    subtitle: 'UI engineering & state management',
     items: [
-      { name: 'React 19', level: 'Core' },
-      { name: 'JavaScript (ES6+)', level: 'Core' },
-      { name: 'HTML5 / Semantic Markup', level: 'Core' },
-      { name: 'CSS3 / Grid & Flexbox', level: 'Core' },
-      { name: 'Motion (Animations)', level: 'UI' },
-      { name: 'Responsive Design', level: 'UI' },
+      { name: 'React.js', level: 'Production' },
+      { name: 'JavaScript (ES6+)', level: 'Primary' },
+      { name: 'HTML5 & CSS3', level: 'Production' },
+      { name: 'Redux', level: 'State' },
+      { name: 'Material UI & Bootstrap', level: 'UI Kits' },
+      { name: 'Responsive Design', level: 'Cross-Device' },
     ],
   },
   {
     id: 'backend',
-    title: 'APIs & Backend Basics',
-    subtitle: 'Connecting UIs to real services',
+    title: 'Backend & Database',
+    subtitle: 'APIs, application logic & data layer',
     items: [
       { name: 'Node.js', level: 'Runtime' },
-      { name: 'Express.js', level: 'REST' },
-      { name: 'RESTful APIs & Fetch', level: 'Data' },
-      { name: 'JSON & WebSockets', level: 'Realtime' },
-      { name: 'MongoDB Basics', level: 'Database' },
+      { name: 'Express.js', level: 'REST APIs' },
+      { name: 'MongoDB & MongoDB Atlas', level: 'Database' },
+      { name: 'Mongoose', level: 'ODM' },
+      { name: 'Routes → Controllers → Services', level: 'Architecture' },
     ],
   },
   {
     id: 'tooling',
-    title: 'Tooling & Workflow',
-    subtitle: 'Developer experience & delivery',
+    title: 'Tools & Workflow',
+    subtitle: 'Collaboration, testing & version control',
     items: [
-      { name: 'Vite', level: 'Bundler' },
-      { name: 'Git & GitHub', level: 'VCS' },
-      { name: 'ESLint', level: 'Quality' },
-      { name: 'npm', level: 'Packages' },
-      { name: 'Docker Basics', level: 'Containers' },
+      { name: 'Git, GitHub & GitLab', level: 'VCS' },
       { name: 'Postman', level: 'API Testing' },
+      { name: 'Jira & Slack', level: 'Team Flow' },
+      { name: 'VS Code & NPM', level: 'Environment' },
+      { name: 'Vite & ESLint', level: 'Build & Lint' },
     ],
   },
 ]
@@ -99,64 +106,86 @@ export const PROJECTS = [
     slot: '01 / 05',
     category: 'Frontend',
     status: 'Live Build',
-    title: 'Developer Portfolio & Case Study Hub',
-    tagline: 'Modern dark-mode React 19 portfolio built with modular data-driven sections and zero-bloat CSS.',
+    title: 'Personal Developer Portfolio',
+    tagline: 'Modern dark-mode React portfolio built with modular data configuration and responsive CSS.',
     problem:
-      'Needed a recruiter-ready personal site that cleanly separates content from UI components while demonstrating real React craft.',
-    role: 'Frontend Developer — designed layout system, refactored broken imports, and implemented responsive UI.',
+      'Needed a clean, recruiter-ready portfolio separating project data from UI components with zero build or runtime defects.',
+    role: 'Developer — refactored broken imports, structured modular data, and built the responsive design system.',
     architecture:
-      'Componentized React 19 + Vite architecture backed by a single data module, custom CSS design tokens, and Motion transitions.',
+      'Componentized React + Vite setup backed by a single verified data module, CSS custom properties, and Motion animations.',
     decisions: [
-      'Centralized portfolio data in a typed-friendly config module for rapid updates',
-      'Replaced missing utility CSS with a cohesive custom design-token stylesheet',
-      'Added interactive project category filters, detail drawer, and accessible landmarks',
+      'Centralized all portfolio content in portfolioData.js so updates do not require editing JSX',
+      'Built a custom responsive CSS token system with accessible landmarks and reduced-motion support',
+      'Added interactive project category filtering and expandable architecture details',
     ],
-    outcome: 'Clean Vite production bundle, zero ESLint errors, and responsive across mobile and desktop.',
-    stack: ['React 19', 'Vite', 'Motion', 'CSS Variables', 'Lucide Icons'],
+    outcome: 'Clean Vite production build, zero ESLint errors, and responsive layout across desktop and mobile.',
+    stack: ['React', 'JavaScript', 'Vite', 'Motion', 'CSS3'],
     repoUrl: 'https://github.com/Swapnil222',
     demoUrl: '#top',
   },
   {
-    id: 'rtms-case-study',
-    slot: '02 / 05 · Concept',
-    category: 'Full Stack',
-    status: 'Planned Showcase',
-    title: 'RTMS – Real-Time Management Dashboard',
-    tagline: 'Live state synchronization interface for multi-user operational updates.',
+    id: 'rtms-project',
+    slot: 'Professional',
+    category: 'Frontend',
+    status: 'Production Work',
+    title: 'RTMS – Real-Time Management System',
+    tagline: 'Real-time video networking web platform worked on at Unicode Systems.',
     problem:
-      'Teams needed instant visibility into status changes across devices without manual page refreshes.',
-    role: 'Lead Frontend Architect — real-time data layer and optimistic UI state.',
+      'Deliver a seamless, interactive web experience that stays reliable and consistent across devices.',
+    role: 'Software Engineer — developed dynamic React.js pages, maintained software stability, and ran cross-device testing.',
     architecture:
-      'Event-driven dashboard pairing WebSocket streams with resilient client state and reconnection handling.',
+      'Component-based React.js frontend with responsive layout principles and technical team support workflows.',
     decisions: [
-      'WebSocket transport over HTTP polling for lower latency updates',
-      'Optimistic UI transitions with rollback on failed mutations',
-      'Modular card and table primitives for dense telemetry readability',
+      'Built and managed dynamic web pages using JavaScript and React.js',
+      'Configured and maintained software modules to support system stability and performance',
+      'Performed thorough cross-device testing using responsive design principles',
     ],
-    outcome: 'Designed for sub-200ms update perception and clear connection status indicators.',
-    stack: ['React', 'WebSockets', 'Node.js', 'Redis Pub/Sub'],
-    repoUrl: 'https://github.com/Swapnil222',
+    outcome: 'Maintained reliable, responsive UI behavior across devices for the RTMS platform.',
+    stack: ['React.js', 'JavaScript', 'HTML5', 'CSS3', 'Responsive UI'],
+    repoUrl: null,
     demoUrl: null,
   },
   {
-    id: 'stms-case-study',
-    slot: '03 / 05 · Concept',
-    category: 'Frontend',
-    status: 'Planned Showcase',
-    title: 'STMS – Smart Task & Workflow Board',
-    tagline: 'Priority-driven task planner with keyboard shortcuts and workflow filters.',
+    id: 'ces-project',
+    slot: 'Professional',
+    category: 'Full Stack',
+    status: 'Production Work',
+    title: 'CES – Candidate Evaluation System',
+    tagline: 'Recruitment and candidate evaluation web application worked on at Unicode Systems.',
     problem:
-      'Standard to-do lists hide urgency vs. impact tradeoffs when managing multiple engineering deliverables.',
-    role: 'Frontend Engineer — prioritization UI, drag/filter interactions, and state persistence.',
+      'Improve interface aesthetics and functionality while keeping frontend workflows smoothly integrated with backend data.',
+    role: 'Software Engineer — implemented new webpages, built reusable functional components, and integrated with backend APIs.',
     architecture:
-      'Client-first React board with deterministic priority scoring and clean filterable views.',
+      'Modular React.js interface with reusable functional components connected to backend services for data management.',
     decisions: [
-      'Computed urgency/impact score badges to surface high-leverage tasks first',
-      'Keyboard-friendly quick filtering and clean empty/loading states',
-      'Decoupled scoring logic into pure testable functions',
+      'Implemented new webpages using HTML, CSS, JavaScript, and React.js to improve CES usability',
+      'Collaborated directly with the backend team for smooth frontend-backend data flow',
+      'Created reusable functional components to support efficient database updates and system flexibility',
     ],
-    outcome: 'Faster daily triage and clear visibility across project milestones.',
-    stack: ['React', 'JavaScript', 'CSS Grid', 'LocalStorage / REST'],
+    outcome: 'Improved UI functionality, smooth data interoperability, and reusable component structure.',
+    stack: ['React.js', 'JavaScript', 'HTML5', 'CSS3', 'API Integration'],
+    repoUrl: null,
+    demoUrl: null,
+  },
+  {
+    id: 'stms-project',
+    slot: '02 / 05 · Building',
+    category: 'Full Stack',
+    status: 'Learning Build',
+    title: 'STMS – Smart Task Management System',
+    tagline: 'Full-stack task management application focused on layered Node.js backend architecture.',
+    problem:
+      'Build a maintainable full-stack task system with clear separation of concerns, validation, and database modeling.',
+    role: 'Full Stack Developer — designing the React client, REST APIs, and MongoDB data layer.',
+    architecture:
+      'React frontend paired with a Node.js & Express.js backend structured as Routes → Controllers → Services → Data Layer on MongoDB Atlas.',
+    decisions: [
+      'Separating HTTP routing, controller request handling, business logic services, and Mongoose models',
+      'Testing REST endpoints, validation, and error handling workflows systematically in Postman',
+      'Managing source control and branching across Git, GitHub, and GitLab',
+    ],
+    outcome: 'Active full-stack engineering project strengthening backend architecture and system design.',
+    stack: ['React', 'Node.js', 'Express.js', 'MongoDB Atlas', 'Mongoose'],
     repoUrl: 'https://github.com/Swapnil222',
     demoUrl: null,
   },
@@ -164,66 +193,67 @@ export const PROJECTS = [
 
 export const EXPERIENCE = [
   {
-    role: 'React & Frontend Developer (Portfolio Track)',
-    company: 'Independent Projects · GitHub Showcase',
-    period: '2026 — Present',
+    role: 'Software Engineer',
+    company: 'Unicode Systems',
+    period: 'March 2023 — June 2025',
     summary:
-      'Building a 5-project suite of modern React applications focused on clean component architecture, responsive UI craft, and production Git workflows.',
+      'Designed, developed, and maintained React.js web interfaces across production client platforms (RTMS and CES), working closely with backend and technical teams.',
     highlights: [
-      'Refactored and stabilized a React 19 + Vite portfolio with clean modular data and zero build errors',
-      'Established Git version control, ESLint rules, and semantic accessibility patterns',
+      'Developed dynamic web pages and reusable functional components with React.js, JavaScript, HTML, and CSS',
+      'Collaborated with backend engineers for smooth frontend-backend integration and reliable data flow',
+      'Conducted cross-device responsive testing and software maintenance to support stability and performance',
     ],
-    tags: ['React 19', 'Vite', 'Git', 'CSS Architecture'],
+    tags: ['React.js', 'JavaScript', 'Redux', 'Material UI', 'Git', 'Jira', 'Postman'],
   },
   {
-    role: 'Web Development & JavaScript Projects',
-    company: 'Self-Directed Engineering Practice',
-    period: '2024 — 2025',
+    role: 'Full Stack Engineering & Architecture Practice',
+    company: 'Independent Projects (STMS & Portfolio Track)',
+    period: 'Ongoing',
     summary:
-      'Developed interactive web interfaces, REST API integrations, and component-based UI patterns while sharpening core JavaScript fundamentals.',
+      'Expanding full-stack system design and backend engineering capabilities using Node.js, Express.js, and MongoDB Atlas alongside AI-assisted development workflows.',
     highlights: [
-      'Built responsive layouts using modern CSS Grid, Flexbox, and reusable UI primitives',
-      'Practiced API consumption, async state handling, and debugging workflows',
+      'Designing STMS with a layered Express backend (Routes → Controllers → Services → Data Layer)',
+      'Refactored and stabilized this React portfolio with Git version control and ESLint checks',
     ],
-    tags: ['JavaScript', 'HTML/CSS', 'REST APIs', 'Node.js'],
+    tags: ['Node.js', 'Express.js', 'MongoDB Atlas', 'Mongoose', 'REST APIs'],
   },
 ]
 
 export const PRINCIPLES = [
   {
     icon: 'Code2',
-    title: 'Readable React Code',
+    title: 'Maintainable Architecture',
     description:
-      'Small, single-purpose components and clear data structures so teammates can understand and extend features quickly.',
+      'Clear separation of concerns—from modular React components on the frontend to layered Routes, Controllers, and Services on the backend.',
   },
   {
     icon: 'Layout',
-    title: 'Design-System Thinking',
+    title: 'Responsive UI Craft',
     description:
-      'Consistent spacing, color tokens, and typography scales instead of ad-hoc one-off styles.',
+      'Cross-device compatibility, consistent spacing tokens, and clean interactive interfaces built with semantic HTML and modern CSS.',
   },
   {
     icon: 'Zap',
-    title: 'Perceived Performance',
+    title: 'Root-Cause Debugging',
     description:
-      'Lightweight bundles, smooth GPU-friendly transforms, and crisp loading/interaction feedback.',
+      'Diagnosing build, state, and API integration issues at the source instead of applying fragile workarounds.',
   },
   {
     icon: 'Accessibility',
     title: 'Accessible by Default',
     description:
-      'Semantic HTML landmarks, visible focus rings, color contrast, and prefers-reduced-motion support.',
+      'Semantic HTML landmarks, visible keyboard focus indicators, readable contrast, and reduced-motion support.',
   },
   {
     icon: 'ShieldCheck',
-    title: 'Predictable State',
+    title: 'API & Data Reliability',
     description:
-      'Separating static config, derived values, and interactive UI state to avoid brittle side effects.',
+      'Validating inputs, handling errors cleanly, testing endpoints in Postman, and keeping credentials out of repositories.',
   },
   {
     icon: 'FolderGit2',
-    title: 'Clean Git Hygiene',
+    title: 'Disciplined Git Workflow',
     description:
-      'Focused commits, proper .gitignore setup, and clear documentation so every repo is showcase-ready.',
+      'Meaningful commits, proper .gitignore hygiene, linting, and clear documentation so every repository is team-ready.',
   },
 ]

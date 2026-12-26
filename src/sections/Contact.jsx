@@ -32,8 +32,9 @@ const Contact = () => {
             <span className="section-eyebrow">06 · Contact</span>
             <h2>Let&apos;s Work Together</h2>
             <p className="muted-text">
-              Looking for a React / Frontend developer who cares about clean UI, component design,
-              and shipping fast? Reach out directly or explore my code on GitHub.
+              Looking for a Full Stack JavaScript &amp; React developer who cares about clean UI,
+              solid API integration, and maintainable architecture? Reach out directly or explore
+              my code on GitHub.
             </p>
 
             <div className="contact-actions">
@@ -81,21 +82,23 @@ const Contact = () => {
               <ArrowUpRight size={16} className="contact-arrow" />
             </a>
 
-            <a
-              href={PROFILE.linkedinUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="contact-link-card"
-            >
-              <span className="icon-badge" aria-hidden="true">
-                <LinkedInIcon size={18} />
-              </span>
-              <div className="contact-link-meta">
-                <span className="contact-label">LinkedIn</span>
-                <span className="contact-value">{PROFILE.linkedinHandle}</span>
-              </div>
-              <ArrowUpRight size={16} className="contact-arrow" />
-            </a>
+            {PROFILE.linkedinUrl && (
+              <a
+                href={PROFILE.linkedinUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="contact-link-card"
+              >
+                <span className="icon-badge" aria-hidden="true">
+                  <LinkedInIcon size={18} />
+                </span>
+                <div className="contact-link-meta">
+                  <span className="contact-label">LinkedIn</span>
+                  <span className="contact-value">{PROFILE.linkedinHandle}</span>
+                </div>
+                <ArrowUpRight size={16} className="contact-arrow" />
+              </a>
+            )}
           </div>
         </div>
       </div>

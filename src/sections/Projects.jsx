@@ -8,8 +8,9 @@ const CATEGORIES = ['All', 'Frontend', 'Full Stack']
 
 const PROJECT_ICONS = {
   'developer-portfolio': Rocket,
-  'rtms-case-study': Database,
-  'stms-case-study': Layers,
+  'rtms-project': Database,
+  'ces-project': Layers,
+  'stms-project': Layers,
 }
 
 const Projects = () => {
@@ -39,8 +40,8 @@ const Projects = () => {
           <span className="section-eyebrow">03 · Work &amp; Roadmap</span>
           <h2>Featured Projects</h2>
           <p>
-            Case-study breakdown of my React builds—starting with this portfolio as Project 01 of
-            my 5-project showcase.
+            Selected production work and active full-stack builds—showcasing verified React
+            engineering alongside my ongoing backend architecture projects.
           </p>
         </div>
 
