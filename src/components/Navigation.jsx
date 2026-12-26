@@ -61,15 +61,25 @@ const Navigation = () => {
         </a>
 
         <nav className="nav-links" aria-label="Primary Navigation">
-          {NAV_ITEMS.map((item) => (
-            <a
-              key={item.id}
-              href={`#${item.id}`}
-              className={`nav-link ${activeId === item.id ? 'nav-link--active' : ''}`}
-            >
-              {item.label}
-            </a>
-          ))}
+          {NAV_ITEMS.map((item) => {
+            const isActive = activeId === item.id
+            return (
+              <a
+                key={item.id}
+                href={`#${item.id}`}
+                className={`nav-link ${isActive ? 'nav-link--active' : ''}`}
+              >
+                {isActive && (
+                  <motion.span
+                    layoutId="navActivePill"
+                    className="nav-active-pill"
+                    transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                  />
+                )}
+                <span className="nav-link-text">{item.label}</span>
+              </a>
+            )
+          })}
         </nav>
 
         <div className="nav-actions">

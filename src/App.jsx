@@ -1,3 +1,4 @@
+import { MotionConfig } from 'motion/react'
 import Navigation from './components/Navigation'
 import ScrollProgress from './components/ui/ScrollProgress'
 import Hero from './sections/Hero'
@@ -11,35 +12,42 @@ import { PROFILE } from './data/portfolioData'
 
 const App = () => {
   return (
-    <div className="app">
-      <a href="#main-content" className="skip-link">
-        Skip to main content
-      </a>
-      <ScrollProgress />
-      <div className="bg-grid" aria-hidden="true" />
-      <Navigation />
-
-      <main id="main-content">
-        <Hero />
-        <About />
-        <TechnicalExpertise />
-        <Projects />
-        <Experience />
-        <Principles />
-        <Contact />
-      </main>
-
-      <footer className="footer">
-        <div className="container footer-inner">
-          <span>
-            &copy; {new Date().getFullYear()} {PROFILE.name} &middot; Built with React 19 &amp; Vite
-          </span>
-          <a href="#top" className="footer-top-link">
-            Back to top &uarr;
-          </a>
+    <MotionConfig reducedMotion="user">
+      <div className="app">
+        <a href="#main-content" className="skip-link">
+          Skip to main content
+        </a>
+        <ScrollProgress />
+        <div className="bg-ambient" aria-hidden="true">
+          <div className="bg-orb bg-orb--teal" />
+          <div className="bg-orb bg-orb--blue" />
         </div>
-      </footer>
-    </div>
+        <div className="bg-grid" aria-hidden="true" />
+        <Navigation />
+
+        <main id="main-content">
+          <Hero />
+          <About />
+          <TechnicalExpertise />
+          <Projects />
+          <Experience />
+          <Principles />
+          <Contact />
+        </main>
+
+        <footer className="footer">
+          <div className="container footer-inner">
+            <span>
+              &copy; {new Date().getFullYear()} {PROFILE.name} &middot; Built with React 19 &amp;
+              Vite
+            </span>
+            <a href="#top" className="footer-top-link">
+              Back to top &uarr;
+            </a>
+          </div>
+        </footer>
+      </div>
+    </MotionConfig>
   )
 }
 
