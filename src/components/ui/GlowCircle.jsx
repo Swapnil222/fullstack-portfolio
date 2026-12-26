@@ -1,15 +1,22 @@
 import { motion } from 'motion/react'
 
-const GlowCircle = ({ size = 100, className = '' }) => {
+const GlowCircle = ({ size = 240, className = '' }) => {
   return (
     <motion.div
-      className={className}
+      aria-hidden="true"
+      className={`glow-circle ${className}`.trim()}
+      animate={{
+        scale: [1, 1.06, 1],
+        opacity: [0.45, 0.7, 0.45],
+      }}
+      transition={{
+        duration: 6,
+        repeat: Infinity,
+        ease: 'easeInOut',
+      }}
       style={{
         width: size,
         height: size,
-        borderRadius: '50%',
-        background: 'radial-gradient(circle, var(--accent) 0%, transparent 70%)',
-        position: 'relative',
       }}
     />
   )

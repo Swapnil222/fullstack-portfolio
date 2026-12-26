@@ -1,48 +1,54 @@
 import { motion } from 'motion/react'
+import { CheckCircle2 } from 'lucide-react'
+import { ABOUT_DATA } from '../data/portfolioData'
 
 const About = () => {
   return (
-    <motion.section className="about" initial="true" animate="true">
+    <motion.section
+      id="about"
+      className="section"
+      initial={{ opacity: 0, y: 24 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.2 }}
+      transition={{ duration: 0.5 }}
+    >
       <div className="container">
         <div className="section-header">
-          <h2>About Me</h2>
-          <p>
-            I&apos;m a Senior Software Engineer with 5+ years of professional experience
-            building scalable, maintainable software solutions.
-          </p>
+          <span className="section-eyebrow">01 · About</span>
+          <h2>Engineering Focus &amp; Approach</h2>
+          <p>{ABOUT_DATA.summary}</p>
         </div>
 
-        <div className="about-content">
-          <div className="about-text">
-            <h3>Engineering Philosophy</h3>
-            <p>
-              I believe in clean code, thoughtful architecture, and building software
-              that stands the test of time. My approach combines pragmatic solutions
-              with modern best practices.
-            </p>
-            <p>
-              I&apos;m passionate about solving complex problems, continuous learning,
-              and mentoring junior developers. I thrive in collaborative environments
-              where creativity meets technical excellence.
-            </p>
+        <div className="about-grid">
+          <div className="about-story card">
+            <h3>How I Build</h3>
+            {ABOUT_DATA.story.map((paragraph, index) => (
+              <p key={index} className="muted-text">
+                {paragraph}
+              </p>
+            ))}
+
+            <div className="chip-list" aria-label="Core technologies">
+              {ABOUT_DATA.coreTags.map((tag) => (
+                <span key={tag} className="skill-chip">
+                  {tag}
+                </span>
+              ))}
+            </div>
           </div>
 
-          <div className="about-skills">
-            <span style={{ background: 'var(--card)', padding: '12px 20px', borderRadius: 'var(--radius)', border: '1px solid var(--border)', fontSize: '0.9rem', transition: 'all 0.3s ease' }} onMouseOver={{ borderColor: 'var(--accent)', transform: 'translateY(-2px)' }}>
-              JavaScript
-            </span>
-            <span style={{ background: 'var(--card)', padding: '12px 20px', borderRadius: 'var(--radius)', border: '1px solid var(--border)', fontSize: '0.9rem', transition: 'all 0.3s ease' }} onMouseOver={{ borderColor: 'var(--accent)', transform: 'translateY(-2px)' }}>
-              React
-            </span>
-            <span style={{ background: 'var(--card)', padding: '12px 20px', borderRadius: 'var(--radius)', border: '1px solid var(--border)', fontSize: '0.9rem', transition: 'all 0.3s ease' }} onMouseOver={{ borderColor: 'var(--accent)', transform: 'translateY(-2px)' }}>
-              Node.js
-            </span>
-            <span style={{ background: 'var(--card)', padding: '12px 20px', borderRadius: 'var(--radius)', border: '1px solid var(--border)', fontSize: '0.9rem', transition: 'all 0.3s ease' }} onMouseOver={{ borderColor: 'var(--accent)', transform: 'translateY(-2px)' }}>
-              CSS
-            </span>
-            <span style={{ background: 'var(--card)', padding: '12px 20px', borderRadius: 'var(--radius)', border: '1px solid var(--border)', fontSize: '0.9rem', transition: 'all 0.3s ease' }} onMouseOver={{ borderColor: 'var(--accent)', transform: 'translateY(-2px)' }}>
-              Docker
-            </span>
+          <div className="about-pillars">
+            {ABOUT_DATA.pillars.map((pillar) => (
+              <div key={pillar.title} className="card pillar-card">
+                <div className="pillar-icon">
+                  <CheckCircle2 size={20} />
+                </div>
+                <div>
+                  <h3>{pillar.title}</h3>
+                  <p className="muted-text">{pillar.detail}</p>
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       </div>

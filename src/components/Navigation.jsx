@@ -1,49 +1,114 @@
-import React from 'react'
-import { motion } from 'motion/react'
+import { useEffect, useState } from 'react'
+import { Menu, X, ArrowUpRight } from 'lucide-react'
+import { PROFILE } from '../data/portfolioData'
+
+const NAV_ITEMS = [
+  { id: 'about', label: 'About' },
+  { id: 'expertise', label: 'Skills' },
+  { id: 'projects', label: 'Projects' },
+  { id: 'experience', label: 'Experience' },
+  { id: 'contact', label: 'Contact' },
+]
 
 const Navigation = () => {
+  const [scrolled, setScrolled] = useState(false)
+  const [mobileOpen, setMobileOpen] = useState(false)
+  const [activeId, setActiveId] = useState('about')
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 24)
+
+      const scrollPos = window.scrollY + 140
+      for (let i = NAV_ITEMS.length - 1; i >= 0; i -= 1) {
+        const el = document.getElementById(NAV_ITEMS[i].id)
+        if (el && el.offsetTop <= scrollPos) {
+          setActiveId(NAV_ITEMS[i].id)
+          break
+        }
+      }
+    }
+
+    handleScroll()
+    window.addEventListener('scroll', handleScroll, { passive: true })
+    return () => window.removeEventListener('scroll', handleScroll)
+  }, [])
+
+  const handleLinkClick = () => {
+    setMobileOpen(false)
+  }
+
   return (
-    <nav className="navbar" style={{ background: 'rgba(10, 10, 15, 0.8)' }}>
-      <div className="nav-container">
-        <motion.h3 className="logo" style={{ color: 'var(--accent)' }}>
-          Senior Portfolio
-        </motion.h3>
-        <motion.nav className="nav-links">
-          <motion.a
-            as="a"
-            href="#about"
-            whileHover={{ y: -2 }}
-            className="nav-link"
+    <header className={`navbar ${scrolled ? 'navbar--scrolled' : ''}`}>
+      <div className="container nav-container">
+        <a href="#top" className="logo" aria-label="Scroll to top">
+          <span className="logo-mark" aria-hidden="true">
+            &lt;/&gt;
+          </span>
+          <span>{PROFILE.brand}</span>
+        </a>
+
+        <nav className="nav-links" aria-label="Primary Navigation">
+          {NAV_ITEMS.map((item) => (
+            <a
+              key={item.id}
+              href={`#${item.id}`}
+              className={`nav-link ${activeId === item.id ? 'nav-link--active' : ''}`}
+            >
+              {item.label}
+            </a>
+          ))}
+        </nav>
+
+        <div className="nav-actions">
+          <a
+            href={PROFILE.githubUrl}
+            target="_blank"
+            rel="noreferrer"
+            className="btn btn-sm btn-ghost"
           >
-            About
-          </motion.a>
-          <motion.a
-            as="a"
-            href="#experience"
-            whileHover={{ y: -2 }}
-            className="nav-link"
+            GitHub
+            <ArrowUpRight size={15} />
+          </a>
+          <a href="#contact" className="btn btn-sm btn-primary">
+            Hire Me
+          </a>
+          <button
+            type="button"
+            className="nav-toggle"
+            aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-expanded={mobileOpen}
+            onClick={() => setMobileOpen((prev) => !prev)}
           >
-            Experience
-          </motion.a>
-          <motion.a
-            as="a"
-            href="#projects"
-            whileHover={{ y: -2 }}
-            className="nav-link"
-          >
-            Projects
-          </motion.a>
-          <motion.a
-            as="a"
-            href="#contact"
-            whileHover={{ y: -2 }}
-            className="nav-link"
-          >
-            Contact
-          </motion.a>
-        </motion.nav>
+            {mobileOpen ? <X size={20} /> : <Menu size={20} />}
+          </button>
+        </div>
       </div>
-    </nav>
+
+      {mobileOpen && (
+        <nav className="mobile-drawer" aria-label="Mobile Navigation">
+          {NAV_ITEMS.map((item) => (
+            <a
+              key={item.id}
+              href={`#${item.id}`}
+              className={`mobile-link ${activeId === item.id ? 'mobile-link--active' : ''}`}
+              onClick={handleLinkClick}
+            >
+              {item.label}
+            </a>
+          ))}
+          <a
+            href={PROFILE.githubUrl}
+            target="_blank"
+            rel="noreferrer"
+            className="mobile-link"
+            onClick={handleLinkClick}
+          >
+            GitHub Profile
+          </a>
+        </nav>
+      )}
+    </header>
   )
 }
 

@@ -1,41 +1,56 @@
 import { motion } from 'motion/react'
+import { Cpu, Server, Terminal } from 'lucide-react'
+import { TECH_GROUPS } from '../data/portfolioData'
+
+const GROUP_ICONS = {
+  frontend: Cpu,
+  backend: Server,
+  tooling: Terminal,
+}
 
 const TechnicalExpertise = () => {
   return (
-    <motion.section className="technical-expertise" initial="true" animate="true">
+    <motion.section
+      id="expertise"
+      className="section section--alt"
+      initial={{ opacity: 0, y: 24 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.2 }}
+      transition={{ duration: 0.5 }}
+    >
       <div className="container">
         <div className="section-header">
+          <span className="section-eyebrow">02 · Skills</span>
           <h2>Technical Expertise</h2>
-          <p>Categorized technology groups</p>
+          <p>Core technologies and engineering tools I use to ship reliable web apps.</p>
         </div>
 
-        <div className="tech-groups">
-          <div className="tech-group">
-            <h3>Frontend</h3>
-            <div className="tech-items">
-              <span style={{ background: 'var(--card)', padding: '8px 14px', borderRadius: '20px', border: '1px solid var(--margin)', fontSize: '0.75rem', color: 'var(--muted)', marginRight: '8px', marginBottom: '8px', display: 'inline-block', transition: 'all 0.3s ease' }} onMouseOver={{ borderColor: 'var(--accent)', color: 'var(--bg)' }}>React</span>
-              <span style={{ background: 'var(--card)', padding: '8px 14px', borderRadius: '20px', border: '1px solid var(--margin)', fontSize: '0.75rem', color: 'var(--muted)', marginRight: '8px', marginBottom: '8px', display: 'inline-block', transition: 'all 0.3s ease' }} onMouseOver={{ borderColor: 'var(--accent)', color: 'var(--bg)' }}>JavaScript</span>
-              <span style={{ background: 'var(--card)', padding: '8px 14px', borderRadius: '20px', border: '1px solid var(--margin)', fontSize: '0.75rem', color: 'var(--muted)', marginRight: '8px', marginBottom: '8px', display: 'inline-block', transition: 'all 0.3s ease' }} onMouseOver={{ borderColor: 'var(--accent)', color: 'var(--bg)' }}>HTML/CSS</span>
-            </div>
-          </div>
+        <div className="tech-grid">
+          {TECH_GROUPS.map((group) => {
+            const Icon = GROUP_ICONS[group.id] || Cpu
+            return (
+              <article key={group.id} className="card tech-card">
+                <div className="tech-card-head">
+                  <span className="icon-badge" aria-hidden="true">
+                    <Icon size={20} />
+                  </span>
+                  <div>
+                    <h3>{group.title}</h3>
+                    <p className="tech-subtitle">{group.subtitle}</p>
+                  </div>
+                </div>
 
-          <div className="tech-group">
-            <h3>Backend</h3>
-            <div className="tech-items">
-              <span style={{ background: 'var(--card)', padding: '8px 14px', borderRadius: '20px', border: '1px solid var(--margin)', fontSize: '0.75rem', color: 'var(--muted)', marginRight: '8px', marginBottom: '8px', display: 'inline-block', transition: 'all 0.3s ease' }} onMouseOver={{ borderColor: 'var(--accent)', color: 'var(--bg)' }}>Node.js</span>
-              <span style={{ background: 'var(--card)', padding: '8px 14px', borderRadius: '20px', border: '1px solid var(--margin)', fontSize: '0.75rem', color: 'var(--muted)', marginRight: '8px', marginBottom: '8px', display: 'inline-block', transition: 'all 0.3s ease' }} onMouseOver={{ borderColor: 'var(--accent)', color: 'var(--bg)' }}>Express.js</span>
-              <span style={{ background: 'var(--card)', padding: '8px 14px', borderRadius: '20px', border: '1px solid var(--margin)', fontSize: '0.75rem', color: 'var(--muted)', marginRight: '8px', marginBottom: '8px', display: 'inline-block', transition: 'all 0.3s ease' }} onMouseOver={{ borderColor: 'var(--accent)', color: 'var(--bg)' }}>Python</span>
-            </div>
-          </div>
-
-          <div className="tech-group">
-            <h3>DevOps & Tools</h3>
-            <div className="tech-items">
-              <span style={{ background: 'var(--card)', padding: '8px 14px', borderRadius: '20px', border: '1px solid var(--margin)', fontSize: '0.75rem', color: 'var(--muted)', marginRight: '8px', marginBottom: '8px', display: 'inline-block', transition: 'all 0.3s ease' }} onMouseOver={{ borderColor: 'var(--accent)', color: 'var(--bg)' }}>Docker</span>
-              <span style={{ background: 'var(--card)', padding: '8px 14px', borderRadius: '20px', border: '1px solid var(--margin)', fontSize: '0.75rem', color: 'var(--muted)', marginRight: '8px', marginBottom: '8px', display: 'inline-block', transition: 'all 0.3s ease' }} onMouseOver={{ borderColor: 'var(--accent)', color: 'var(--bg)' }}>Git</span>
-              <span style={{ background: 'var(--card)', padding: '8px 14px', borderRadius: '20px', border: '1px solid var(--margin)', fontSize: '0.75rem', color: 'var(--muted)', marginRight: '8px', marginBottom: '8px', display: 'inline-block', transition: 'all 0.3s ease' }} onMouseOver={{ borderColor: 'var(--accent)', color: 'var(--bg)' }}>Postman</span>
-            </div>
-          </div>
+                <ul className="tech-list">
+                  {group.items.map((item) => (
+                    <li key={item.name} className="tech-item">
+                      <span>{item.name}</span>
+                      <span className="tech-level">{item.level}</span>
+                    </li>
+                  ))}
+                </ul>
+              </article>
+            )
+          })}
         </div>
       </div>
     </motion.section>

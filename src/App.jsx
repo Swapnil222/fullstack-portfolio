@@ -1,53 +1,40 @@
-import motion from 'motion/react'
-import { AnimatePresence } from 'motion/react'
-
-import {
-  Home,
-  Briefcase,
-  GraduationCap,
-  Cpu,
-  LayerGroup,
-  Palette,
-  Server,
-  Database,
-  Code,
-  BookOpen,
-  Rocket,
-} from 'lucide-react'
-
 import Navigation from './components/Navigation'
 import Hero from './sections/Hero'
 import About from './sections/About'
-import Experience from './sections/Experience'
 import TechnicalExpertise from './sections/TechnicalExpertise'
 import Projects from './sections/Projects'
+import Experience from './sections/Experience'
 import Principles from './sections/Principles'
 import Contact from './sections/Contact'
+import { PROFILE } from './data/portfolioData'
 
 const App = () => {
   return (
-    <motion.section
-      className="app"
-      initial="false"
-      animate="true"
-      transition={{ duration: 0.5 }}
-    >
+    <div className="app">
+      <div className="bg-grid" aria-hidden="true" />
       <Navigation />
 
-      <Hero />
+      <main>
+        <Hero />
+        <About />
+        <TechnicalExpertise />
+        <Projects />
+        <Experience />
+        <Principles />
+        <Contact />
+      </main>
 
-      <About />
-
-      <Experience />
-
-      <TechnicalExpertise />
-
-      <Projects />
-
-      <Principles />
-
-      <Contact />
-    </motion.section>
+      <footer className="footer">
+        <div className="container footer-inner">
+          <span>
+            &copy; {new Date().getFullYear()} {PROFILE.name} &middot; Built with React 19 &amp; Vite
+          </span>
+          <a href="#top" className="footer-top-link">
+            Back to top &uarr;
+          </a>
+        </div>
+      </footer>
+    </div>
   )
 }
 

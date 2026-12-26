@@ -1,119 +1,182 @@
-import { motion } from 'motion/react'
-import { Database, User, Architectural } from 'lucide-react'
+import { useState } from 'react'
+import { AnimatePresence, motion } from 'motion/react'
+import { ChevronRight, Database, ExternalLink, Layers, Rocket } from 'lucide-react'
+import { GitHubIcon } from '../components/ui/SocialIcons'
+import { PROJECTS } from '../data/portfolioData'
+
+const CATEGORIES = ['All', 'Frontend', 'Full Stack']
+
+const PROJECT_ICONS = {
+  'developer-portfolio': Rocket,
+  'rtms-case-study': Database,
+  'stms-case-study': Layers,
+}
 
 const Projects = () => {
+  const [selectedCategory, setSelectedCategory] = useState('All')
+  const [expandedId, setExpandedId] = useState('developer-portfolio')
+
+  const filteredProjects =
+    selectedCategory === 'All'
+      ? PROJECTS
+      : PROJECTS.filter((project) => project.category === selectedCategory)
+
+  const toggleDetails = (id) => {
+    setExpandedId((current) => (current === id ? null : id))
+  }
+
   return (
-    <motion.section className="projects" initial="true" animate="true">
+    <motion.section
+      id="projects"
+      className="section"
+      initial={{ opacity: 0, y: 24 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.15 }}
+      transition={{ duration: 0.5 }}
+    >
       <div className="container">
         <div className="section-header">
-          <h2>Selected Project Case Studies</h2>
+          <span className="section-eyebrow">03 · Work &amp; Roadmap</span>
+          <h2>Featured Projects</h2>
           <p>
-            Problem-driven projects focusing on architecture and technical decisions
+            Case-study breakdown of my React builds—starting with this portfolio as Project 01 of
+            my 5-project showcase.
           </p>
         </div>
 
+        <div className="filter-bar" role="tablist" aria-label="Filter projects by category">
+          {CATEGORIES.map((category) => (
+            <button
+              key={category}
+              type="button"
+              role="tab"
+              aria-selected={selectedCategory === category}
+              className={`filter-btn ${selectedCategory === category ? 'filter-btn--active' : ''}`}
+              onClick={() => setSelectedCategory(category)}
+            >
+              {category}
+            </button>
+          ))}
+        </div>
+
         <div className="projects-grid">
-          {/* RTMS - Real Time Management System */}
-          <article className="project-card">
-            <div className="project-image">
-              <Database size={40} className="opacity-70" />
-            </div>
-            <div className="project-content">
-              <h3>RTMS – Real Time Management System</h3>
-              <div className="project-meta">
-                <span>Problem:</span> {[{ text: 'System needed real-time data synchronization across multiple users and devices' }]}
-              </div>
-              <div className="project-meta">
-                <span>My Role:</span> {[{ text: 'Lead Frontend Engineer - architected the real-time data layer' }]}
-              </div>
-              <div className="project-meta">
-                <span>Architecture:</span> {[{ text: 'Scalable microservices with WebSocket-based real-time updates' }]}
-              </div>
-              <div className="project-meta">
-                <span>Technical Decisions:</span> {[
-                  'WebSocket over HTTP long-polling for lower latency',
-                  'Redis pub/sub for message broadcasting',
-                  'TypeScript for type safety across the stack',
-                  'GraphQL for flexible data fetching'
-                ].map((decision, i) => (
-                  <div key={i} style={{ marginBottom: '8px', fontSize: '0.85rem' }}>
-                    • {decision}
-                  </div>
-                ))}
-              </div>
-              <div className="project-meta">
-                <span>Outcome:</span> {[{ text: 'Sub-200ms update latency, 99.9% message delivery reliability' }]}
-              </div>
-            </div>
-          </article>
+          {filteredProjects.map((project) => {
+            const Icon = PROJECT_ICONS[project.id] || Layers
+            const isExpanded = expandedId === project.id
 
-          {/* CES - Candidate Evaluation System */}
-          <article className="project-card">
-            <div className="project-image">
-              <User size={40} className="opacity-70" />
-            </div>
-            <div className="project-content">
-              <h3>CES – Candidate Evaluation System</h3>
-              <div className="project-meta">
-                <span>Problem:</span> {[{ text: 'Automated candidate screening and evaluation at scale' }]}
-              </div>
-              <div className="project-meta">
-                <span>My Role:</span> {[{ text: 'Full Stack Engineer - designed the evaluation engine' }]}
-              </div>
-              <div className="project-meta">
-                <span>Architecture:</span> {[{ text: 'Modular evaluation pipeline with weighted scoring criteria' }]}
-              </div>
-              <div className="project-meta">
-                <span>Technical Decisions:</span> {[
-                  'JavaScript-based evaluation engine with dynamic weight assignment',
-                  'Redis for caching evaluation results',
-                  'Chart.js for visual scoring dashboards',
-                  'JWT authentication for role-based access'
-                ].map((decision, i) => (
-                  <div key={i} style={{ marginBottom: '8px', fontSize: '0.85rem' }}>
-                    • {decision}
+            return (
+              <motion.article
+                key={project.id}
+                layout
+                className={`card project-card ${
+                  project.status === 'Live Build' ? 'project-card--featured' : ''
+                }`}
+              >
+                <div className="project-top">
+                  <div className="project-icon-wrap" aria-hidden="true">
+                    <Icon size={22} />
                   </div>
-                ))}
-              </div>
-              <div className="project-meta">
-                <span>Outcome:</span> {[{ text: 'Reduced screening time by 60%, 95% accuracy in candidate ranking' }]}
-              </div>
-            </div>
-          </article>
+                  <div className="project-badges">
+                    <span className="slot-badge">{project.slot}</span>
+                    <span
+                      className={`status-pill ${
+                        project.status === 'Live Build' ? 'status-pill--live' : ''
+                      }`}
+                    >
+                      {project.status}
+                    </span>
+                  </div>
+                </div>
 
-          {/* STMS - Smart Task Management System */}
-          <article className="project-card">
-            <div className="project-image">
-              <Architectural size={40} className="opacity-70" />
-            </div>
-            <div className="project-content">
-              <h3>STMS – Smart Task Management System</h3>
-              <div className="project-meta">
-                <span>Problem:</span> {[{ text: 'Task management with intelligent prioritization and workflow automation' }]}
-              </div>
-              <div className="project-meta">
-                <span>My Role:</span> {[{ text: 'Lead Engineer -architected the task prioritization algorithm' }]}
-              </div>
-              <div className="project-meta">
-                <span>Architecture:</span> {[{ text: 'Event-driven architecture with priority-based task queuing' }]}
-              </div>
-              <div className="project-meta">
-                <span>Technical Decisions:</span> {[
-                  'Priority queue algorithm based on urgency and impact scores',
-                  'Socket.io for real-time task synchronization',
-                  'MongoDB for flexible schema evolution',
-                  'Docker containerization for consistent deployments'
-                ].map((decision, i) => (
-                  <div key={i} style={{ marginBottom: '8px', fontSize: '0.85rem' }}>
-                    • {decision}
+                <h3 className="project-title">{project.title}</h3>
+                <p className="project-tagline">{project.tagline}</p>
+
+                <div className="project-stack">
+                  {project.stack.map((tech) => (
+                    <span key={tech} className="stack-tag">
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+
+                <div className="project-meta-block">
+                  <p>
+                    <strong>Problem:</strong> {project.problem}
+                  </p>
+                  <p>
+                    <strong>Outcome:</strong> {project.outcome}
+                  </p>
+                </div>
+
+                <AnimatePresence initial={false}>
+                  {isExpanded && (
+                    <motion.div
+                      className="project-details"
+                      initial={{ opacity: 0, height: 0 }}
+                      animate={{ opacity: 1, height: 'auto' }}
+                      exit={{ opacity: 0, height: 0 }}
+                      transition={{ duration: 0.22 }}
+                    >
+                      <p>
+                        <strong>My Role:</strong> {project.role}
+                      </p>
+                      <p>
+                        <strong>Architecture:</strong> {project.architecture}
+                      </p>
+                      <div>
+                        <strong>Key Engineering Decisions:</strong>
+                        <ul className="decision-list">
+                          {project.decisions.map((decision) => (
+                            <li key={decision}>{decision}</li>
+                          ))}
+                        </ul>
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+
+                <div className="project-footer">
+                  <button
+                    type="button"
+                    className="details-toggle"
+                    aria-expanded={isExpanded}
+                    onClick={() => toggleDetails(project.id)}
+                  >
+                    <ChevronRight
+                      size={16}
+                      className={`chevron-icon ${isExpanded ? 'chevron-icon--open' : ''}`}
+                    />
+                    {isExpanded ? 'Hide Architecture' : 'View Architecture'}
+                  </button>
+
+                  <div className="project-links">
+                    {project.repoUrl && (
+                      <a
+                        href={project.repoUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="icon-link"
+                        aria-label={`View ${project.title} on GitHub`}
+                      >
+                        <GitHubIcon size={16} />
+                        <span>Code</span>
+                      </a>
+                    )}
+                    {project.demoUrl && (
+                      <a
+                        href={project.demoUrl}
+                        className="icon-link"
+                        aria-label={`Open ${project.title} demo`}
+                      >
+                        <ExternalLink size={16} />
+                        <span>Live</span>
+                      </a>
+                    )}
                   </div>
-                ))}
-              </div>
-              <div className="project-meta">
-                <span>Outcome:</span> {[{ text: '40% reduction in task completion time, 85% user adoption rate' }]}
-              </div>
-            </div>
-          </article>
+                </div>
+              </motion.article>
+            )
+          })}
         </div>
       </div>
     </motion.section>

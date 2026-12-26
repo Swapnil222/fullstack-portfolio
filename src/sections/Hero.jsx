@@ -1,43 +1,112 @@
-import GlowCircle from '../components/ui/GlowCircle'
-import { Code } from 'lucide-react'
 import { motion } from 'motion/react'
+import { ArrowRight, Sparkles, Terminal } from 'lucide-react'
+import GlowCircle from '../components/ui/GlowCircle'
+import { GitHubIcon } from '../components/ui/SocialIcons'
+import { HERO_HIGHLIGHTS, PROFILE } from '../data/portfolioData'
 
 const Hero = () => {
   return (
-    <motion.section
-      className="hero"
-      initial="true"
-      animate={true}
-      transition={{ duration: 1, delay: 0.2 }}
-    >
-      <motion.div className="hero-grid" style={{ gap: '60px' }}>
-        <motion.div>
-          <motion.h1 style={{ fontSize: '4rem' }}>
-            Hi, I&apos;m <span style={{ background: 'linear-gradient(135deg, var(--accent), #0088a9)', '-webkit-background-clip': 'text', '-webkit-text-fill-color': 'transparent', backgroundClip: 'text' }}>Name Here</span>
-          </motion.h1>
-          <motion.p style={{ fontSize: '1.3rem', color: 'var(--muted)', marginBottom: '40px' }}>
-            I&apos;m a Senior Software Engineer building scalable digital experiences with 5+ years of professional expertise.
-          </motion.p>
-          <motion.button
-            whileHover={{ y: -2, background: 'var(--accent-hover)', boxShadow: '0 10px 30px rgba(0, 212, 170, 0.3)' }}
-            style={{ padding: '15px 35px', background: 'var(--accent)', color: 'var(--bg)', fontWeight: '600', borderRadius: 'var(--radius)', border: 'none', marginLeft: '20px' }}
-          >
-            View Projects
-          </motion.button>
-          <motion.button
-            whileHover={{ background: 'var(--bg-secondary)' }}
-            style={{ padding: '15px 35px', background: 'transparent', color: 'var(--fg)', fontWeight: '600', borderRadius: 'var(--radius)', border: '1px solid var(--border)' }}
-          >
-            Download CV
-          </motion.button>
+    <section id="top" className="hero">
+      <div className="container hero-grid">
+        <motion.div
+          className="hero-content"
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.55, ease: 'easeOut' }}
+        >
+          <div className="hero-badge">
+            <span className="status-dot" aria-hidden="true" />
+            <span>{PROFILE.availability}</span>
+          </div>
+
+          <h1 className="hero-title">
+            {PROFILE.headlinePrefix}{' '}
+            <span className="gradient-text">{PROFILE.headlineAccent}</span>{' '}
+            {PROFILE.headlineSuffix}
+          </h1>
+
+          <p className="hero-bio">
+            Hi, I&apos;m <strong>{PROFILE.name}</strong> — {PROFILE.bio}
+          </p>
+
+          <div className="hero-cta">
+            <a href="#projects" className="btn btn-primary">
+              View Projects
+              <ArrowRight size={17} />
+            </a>
+            <a
+              href={PROFILE.githubUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="btn btn-secondary"
+            >
+              <GitHubIcon size={17} />
+              GitHub Profile
+            </a>
+            <a href="#contact" className="btn btn-ghost">
+              Contact Me
+            </a>
+          </div>
+
+          <div className="hero-metrics" aria-label="Developer highlights">
+            {HERO_HIGHLIGHTS.map((item) => (
+              <div key={item.label} className="metric-item">
+                <span className="metric-label">{item.label}</span>
+                <span className="metric-value">{item.value}</span>
+              </div>
+            ))}
+          </div>
         </motion.div>
 
-        <motion.div className="hero-image" style={{ textAlign: 'center' }}>
-          <GlowCircle size={200} />
-          <Code size={100} className="opacity-70" />
+        <motion.div
+          className="hero-visual"
+          initial={{ opacity: 0, scale: 0.96 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.6, delay: 0.12, ease: 'easeOut' }}
+        >
+          <GlowCircle size={320} className="hero-glow" />
+
+          <div className="code-card" role="region" aria-label="Developer profile summary">
+            <div className="code-card-header">
+              <div className="window-dots" aria-hidden="true">
+                <span className="dot dot--red" />
+                <span className="dot dot--yellow" />
+                <span className="dot dot--green" />
+              </div>
+              <span className="code-filename">
+                <Terminal size={13} />
+                developer.config.js
+              </span>
+              <span className="code-tag">
+                <Sparkles size={12} />
+                React 19
+              </span>
+            </div>
+
+            <pre className="code-body">
+              <code>
+                <span className="tok-kw">export const</span>{' '}
+                <span className="tok-var">developer</span> = {'{\n'}
+                {'  '}name: <span className="tok-str">&quot;{PROFILE.name}&quot;</span>,{'\n'}
+                {'  '}role: <span className="tok-str">&quot;{PROFILE.role}&quot;</span>,{'\n'}
+                {'  '}stack: [<span className="tok-str">&quot;React&quot;</span>,{' '}
+                <span className="tok-str">&quot;JS&quot;</span>,{' '}
+                <span className="tok-str">&quot;Vite&quot;</span>,{' '}
+                <span className="tok-str">&quot;CSS&quot;</span>],{'\n'}
+                {'  '}showcaseProgress: <span className="tok-num">&quot;1 / 5 projects&quot;</span>,{'\n'}
+                {'  '}openToWork: <span className="tok-bool">true</span>,{'\n'}
+                {'}'}
+              </code>
+            </pre>
+
+            <div className="code-card-footer">
+              <span className="roadmap-pill">{PROFILE.roadmapLabel}</span>
+              <span className="location-pill">{PROFILE.location}</span>
+            </div>
+          </div>
         </motion.div>
-      </motion.div>
-    </motion.section>
+      </div>
+    </section>
   )
 }
 
