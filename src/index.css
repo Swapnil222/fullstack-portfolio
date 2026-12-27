@@ -1043,7 +1043,222 @@ main,
   border-radius: 999px;
 }
 
-/* Projects */
+/* Projects & Enterprise Case Studies */
+.subsection-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.subsection-head--spaced {
+  margin-top: 64px;
+}
+
+.subsection-kicker {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  margin-bottom: 4px;
+}
+
+.subsection-head h3 {
+  font-size: 1.45rem;
+}
+
+.subsection-note {
+  font-size: 0.84rem;
+  color: var(--subtle);
+}
+
+.enterprise-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  align-items: stretch;
+}
+
+.enterprise-card {
+  padding: 30px;
+}
+
+.enterprise-card--cyan {
+  border-color: rgba(0, 212, 170, 0.28);
+  background: linear-gradient(170deg, rgba(0, 212, 170, 0.065) 0%, rgba(17, 20, 32, 0.94) 36%);
+}
+
+.enterprise-card--sky {
+  border-color: rgba(56, 189, 248, 0.28);
+  background: linear-gradient(170deg, rgba(56, 189, 248, 0.065) 0%, rgba(17, 20, 32, 0.94) 36%);
+}
+
+.enterprise-body {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  height: 100%;
+}
+
+.enterprise-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.enterprise-id-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.enterprise-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  flex-shrink: 0;
+}
+
+.enterprise-icon--cyan {
+  color: var(--accent);
+  background: rgba(0, 212, 170, 0.12);
+  border: 1px solid rgba(0, 212, 170, 0.3);
+}
+
+.enterprise-icon--sky {
+  color: var(--accent-2);
+  background: rgba(56, 189, 248, 0.12);
+  border: 1px solid rgba(56, 189, 248, 0.3);
+}
+
+.enterprise-code {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  color: var(--subtle);
+}
+
+.enterprise-company {
+  display: block;
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: var(--fg);
+}
+
+.domain-pill {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  padding: 5px 11px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.domain-pill--cyan {
+  color: var(--accent);
+  background: rgba(0, 212, 170, 0.1);
+  border: 1px solid rgba(0, 212, 170, 0.28);
+}
+
+.domain-pill--sky {
+  color: var(--accent-2);
+  background: rgba(56, 189, 248, 0.1);
+  border: 1px solid rgba(56, 189, 248, 0.28);
+}
+
+.enterprise-title {
+  font-size: 1.4rem;
+}
+
+.case-block {
+  display: grid;
+  gap: 8px;
+}
+
+.case-block--footer {
+  margin-top: auto;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+  gap: 10px;
+}
+
+.case-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--fg);
+}
+
+.case-list {
+  display: grid;
+  gap: 6px;
+  padding-left: 16px;
+  list-style: disc;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.case-list--checks {
+  list-style: none;
+  padding-left: 0;
+}
+
+.case-list--checks li {
+  position: relative;
+  padding-left: 16px;
+}
+
+.case-list--checks li::before {
+  content: '›';
+  position: absolute;
+  left: 0;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.functional-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.functional-pill {
+  font-size: 0.82rem;
+  color: var(--fg);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border);
+  padding: 5px 11px;
+  border-radius: 8px;
+}
+
+.case-verification {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 6px;
+  margin-top: 4px;
+  font-size: 0.78rem;
+  color: var(--subtle);
+}
+
+.case-verification svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: var(--accent);
+}
+
 .roadmap-strip {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1540,6 +1755,7 @@ main,
   .about-grid,
   .arch-pipeline,
   .tech-grid,
+  .enterprise-grid,
   .roadmap-strip,
   .projects-grid,
   .principles-grid,

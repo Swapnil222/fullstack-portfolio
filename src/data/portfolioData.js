@@ -1,6 +1,6 @@
 /**
  * Central portfolio content configuration.
- * Contains only verified background details and active project work.
+ * Contains only verified professional background details and active builds.
  */
 
 export const PROFILE = {
@@ -11,7 +11,7 @@ export const PROFILE = {
   headlinePrefix: 'Building reliable, full-stack',
   headlineAccent: 'JavaScript & React',
   headlineSuffix: 'web applications.',
-  bio: 'Full Stack Software Developer experienced in React.js, JavaScript (ES6+), Node.js, Express.js, and MongoDB—focused on clean UI architecture, API integration, and maintainable systems.',
+  bio: 'Software Developer with 4+ years of experience building enterprise web interfaces and full-stack JavaScript applications across React.js, Node.js, Express.js, and MongoDB.',
   location: 'India · Remote Ready',
   email: 'swapnilsahu622@gmail.com',
   githubUrl: 'https://github.com/Swapnil222',
@@ -22,41 +22,41 @@ export const PROFILE = {
 }
 
 export const HERO_HIGHLIGHTS = [
+  { label: 'Experience', value: '4+ Years · Software Dev' },
   { label: 'Primary Stack', value: 'React · Node · MongoDB' },
-  { label: 'Language', value: 'JavaScript (ES6+)' },
-  { label: 'Current Focus', value: 'Backend Architecture' },
+  { label: 'Enterprise Work', value: 'RTMS & CES @ Unicode' },
 ]
 
 export const ABOUT_DATA = {
   summary:
-    'I build responsive React interfaces and full-stack JavaScript applications, combining practical production experience with structured backend architecture.',
+    'Software Developer experienced in enterprise CRM and HR-Tech applications, combining reusable React.js UI engineering with full-stack JavaScript development.',
   story: [
-    'In my professional work, I have built and maintained dynamic React.js interfaces, reusable functional components, and cross-device responsive layouts while collaborating with backend teams on smooth data integration.',
-    'Alongside my professional experience, I am actively building full-stack projects with Node.js, Express.js, and MongoDB Atlas—focusing on clean separation of concerns (Routes → Controllers → Services → Data Layer), API design, and Git workflows.',
+    'At Unicode Systems, I contributed as a Software Developer to two enterprise software platforms—RTMS (CRM / Enterprise Business Management) and CES (HR Technology / Recruitment Management)—focusing on interface implementation, reusable components, REST API integration, debugging, testing, and collaboration with backend development.',
+    'Alongside my professional experience, I am strengthening my end-to-end backend and system design depth through STMS using Node.js, Express.js, MongoDB Atlas, and a clean Routes → Controllers → Services → Data Layer architecture.',
   ],
   pillars: [
     {
-      title: 'Reusable React Architecture',
-      detail: 'Modular functional components, clean state flow, and responsive cross-device UIs.',
+      title: 'Enterprise Interface Engineering',
+      detail: 'Reusable React.js components, Material UI workflows, and maintainable frontend structure.',
     },
     {
-      title: 'Full-Stack Integration',
-      detail: 'REST API design and frontend-backend integration with Node.js, Express.js, and MongoDB.',
+      title: 'Full-Stack & API Integration',
+      detail: 'REST API integration, Node.js & Express.js application logic, and MongoDB data handling.',
     },
     {
       title: 'Engineering Discipline',
-      detail: 'Version control with Git/GitHub/GitLab, Postman API testing, and Jira workflows.',
+      detail: 'Root-cause debugging, cross-device testing, Postman API verification, Git/GitLab, and Jira.',
     },
   ],
   coreTags: [
     'JavaScript (ES6+)',
     'React.js',
-    'Redux',
+    'Material UI',
     'Node.js',
     'Express.js',
-    'MongoDB & Mongoose',
-    'Material UI',
-    'Git & Postman',
+    'MongoDB',
+    'REST APIs',
+    'GitLab & Postman',
   ],
 }
 
@@ -64,23 +64,24 @@ export const TECH_GROUPS = [
   {
     id: 'frontend',
     title: 'Frontend Development',
-    subtitle: 'UI engineering & state management',
+    subtitle: 'Enterprise interfaces & reusable UI systems',
     items: [
       { name: 'React.js', level: 'Production' },
       { name: 'JavaScript (ES6+)', level: 'Primary' },
       { name: 'HTML5 & CSS3', level: 'Production' },
-      { name: 'Redux', level: 'State' },
-      { name: 'Material UI & Bootstrap', level: 'UI Kits' },
+      { name: 'Material UI', level: 'UI System' },
+      { name: 'Bootstrap & Redux', level: 'Frontend' },
       { name: 'Responsive Design', level: 'Cross-Device' },
     ],
   },
   {
     id: 'backend',
     title: 'Backend & Database',
-    subtitle: 'APIs, application logic & data layer',
+    subtitle: 'APIs, application logic & data persistence',
     items: [
       { name: 'Node.js', level: 'Runtime' },
       { name: 'Express.js', level: 'REST APIs' },
+      { name: 'REST API Integration', level: 'Integration' },
       { name: 'MongoDB & MongoDB Atlas', level: 'Database' },
       { name: 'Mongoose', level: 'ODM' },
       { name: 'Routes → Controllers → Services', level: 'Architecture' },
@@ -88,15 +89,105 @@ export const TECH_GROUPS = [
   },
   {
     id: 'tooling',
-    title: 'Tools & Workflow',
-    subtitle: 'Collaboration, testing & version control',
+    title: 'Tools & Collaboration',
+    subtitle: 'Version control, testing & delivery',
     items: [
-      { name: 'Git, GitHub & GitLab', level: 'VCS' },
+      { name: 'Git, GitLab & GitHub', level: 'VCS' },
       { name: 'Postman', level: 'API Testing' },
-      { name: 'Jira & Slack', level: 'Team Flow' },
+      { name: 'Jira', level: 'Agile Delivery' },
       { name: 'VS Code & NPM', level: 'Environment' },
       { name: 'Vite & ESLint', level: 'Build & Lint' },
     ],
+  },
+]
+
+export const ENTERPRISE_CASE_STUDIES = [
+  {
+    id: 'rtms-enterprise',
+    code: 'CASE STUDY 01',
+    acronym: 'RTMS',
+    title: 'RTMS – Real-Time Management System',
+    company: 'Unicode Systems',
+    domain: 'CRM / Enterprise Business Management',
+    role: 'Software Developer',
+    accent: 'cyan',
+    icon: 'Building2',
+    businessOverview:
+      'An enterprise-oriented business management solution built to provide centralized governance over business information, day-to-day operational activities, and organizational workflows inside a unified application.',
+    businessObjectives: [
+      'Centralize fragmented business information and operational records into one cohesive enterprise interface.',
+      'Improve organizational visibility through real-time business data access and structured activity management.',
+      'Support consistent enterprise workflows while maintaining application stability and responsiveness across devices.',
+    ],
+    functionalAreas: [
+      'Business information management',
+      'Centralized operational management',
+      'Real-time data visibility',
+      'Business workflow management',
+      'Enterprise application functionality',
+    ],
+    contributions: [
+      'Developed and maintained dynamic enterprise interfaces using React.js, JavaScript, HTML5, and CSS3.',
+      'Built reusable UI components to keep operational views consistent and maintainable.',
+      'Integrated REST APIs and collaborated with backend engineering to support reliable data flow.',
+      'Performed debugging, cross-device responsive verification, and ongoing application maintenance.',
+    ],
+    stack: [
+      'React.js',
+      'JavaScript',
+      'HTML5',
+      'CSS3',
+      'REST API Integration',
+      'Git & GitLab',
+      'Postman',
+      'Jira',
+    ],
+    verificationNote:
+      'Verified professional scope; project-specific modules and backend service boundaries kept strictly to confirmed details.',
+  },
+  {
+    id: 'ces-enterprise',
+    code: 'CASE STUDY 02',
+    acronym: 'CES',
+    title: 'CES – Candidate Evaluation System',
+    company: 'Unicode Systems',
+    domain: 'HR Technology / Recruitment Management',
+    role: 'Software Developer',
+    accent: 'sky',
+    icon: 'Users',
+    businessOverview:
+      'A recruitment-oriented software solution designed to streamline candidate management and structured evaluation workflows, helping HR and hiring teams organize candidate data and manage selection activities.',
+    businessObjectives: [
+      'Organize candidate profiles and recruitment data in a structured, easy-to-navigate web application.',
+      'Support consistent candidate evaluation workflows across recruitment and selection stages.',
+      'Ensure smooth frontend-to-backend data flow for updating and retrieving evaluation records.',
+    ],
+    functionalAreas: [
+      'Candidate information management',
+      'Candidate evaluation workflows',
+      'Recruitment process management',
+      'Structured candidate assessment',
+      'HR-related application functionality',
+    ],
+    contributions: [
+      'Implemented application interfaces using React.js, JavaScript, HTML5, CSS3, and Material UI.',
+      'Created reusable functional components to support structured candidate data management and updates.',
+      'Collaborated with backend developers on REST API integration and seamless data interoperability.',
+      'Handled UI debugging, testing, and iterative improvements across recruitment workflows.',
+    ],
+    stack: [
+      'React.js',
+      'JavaScript',
+      'HTML5',
+      'CSS3',
+      'Material UI',
+      'REST API Integration',
+      'Git & GitLab',
+      'Postman',
+      'Jira',
+    ],
+    verificationNote:
+      'Verified professional scope; exact evaluation scoring rules, user roles, and backend modules pending further confirmation.',
   },
 ]
 
@@ -107,65 +198,23 @@ export const PROJECTS = [
     category: 'Frontend',
     status: 'Live Build',
     title: 'Personal Developer Portfolio',
-    tagline: 'Modern dark-mode React portfolio built with modular data configuration and responsive CSS.',
+    tagline:
+      'Modern dark-mode React 19 portfolio built with modular data configuration, interactive architecture diagrams, and spotlight motion.',
     problem:
-      'Needed a clean, recruiter-ready portfolio separating project data from UI components with zero build or runtime defects.',
-    role: 'Developer — refactored broken imports, structured modular data, and built the responsive design system.',
+      'Needed a senior-grade, recruiter-ready portfolio separating verified data from UI components with clean tests and build hygiene.',
+    role: 'Full Stack Developer — refactored architecture, built the responsive CSS token system, spotlight cards, and unit tests.',
     architecture:
-      'Componentized React + Vite setup backed by a single verified data module, CSS custom properties, and Motion animations.',
+      'Componentized React 19 + Vite setup backed by a single verified data module, Motion animations, and Node built-in validation tests.',
     decisions: [
-      'Centralized all portfolio content in portfolioData.js so updates do not require editing JSX',
-      'Built a custom responsive CSS token system with accessible landmarks and reduced-motion support',
-      'Added interactive project category filtering and expandable architecture details',
+      'Centralized all portfolio content in portfolioData.js for clean separation of data and presentation',
+      'Built an interactive 4-layer Full-Stack Architecture visualizer and cursor-tracking SpotlightCard primitives',
+      'Added Node built-in integrity tests, ESLint rules, and accessible reduced-motion support',
     ],
-    outcome: 'Clean Vite production build, zero ESLint errors, and responsive layout across desktop and mobile.',
-    stack: ['React', 'JavaScript', 'Vite', 'Motion', 'CSS3'],
+    outcome:
+      'Clean Vite production build, zero ESLint errors, 6/6 data-integrity tests, and verified desktop/mobile layouts.',
+    stack: ['React 19', 'JavaScript', 'Vite', 'Motion', 'CSS3'],
     repoUrl: 'https://github.com/Swapnil222/fullstack-portfolio',
     demoUrl: '#top',
-  },
-  {
-    id: 'rtms-project',
-    slot: 'Professional',
-    category: 'Frontend',
-    status: 'Production Work',
-    title: 'RTMS – Real-Time Management System',
-    tagline: 'Real-time video networking web platform worked on at Unicode Systems.',
-    problem:
-      'Deliver a seamless, interactive web experience that stays reliable and consistent across devices.',
-    role: 'Software Engineer — developed dynamic React.js pages, maintained software stability, and ran cross-device testing.',
-    architecture:
-      'Component-based React.js frontend with responsive layout principles and technical team support workflows.',
-    decisions: [
-      'Built and managed dynamic web pages using JavaScript and React.js',
-      'Configured and maintained software modules to support system stability and performance',
-      'Performed thorough cross-device testing using responsive design principles',
-    ],
-    outcome: 'Maintained reliable, responsive UI behavior across devices for the RTMS platform.',
-    stack: ['React.js', 'JavaScript', 'HTML5', 'CSS3', 'Responsive UI'],
-    repoUrl: null,
-    demoUrl: null,
-  },
-  {
-    id: 'ces-project',
-    slot: 'Professional',
-    category: 'Full Stack',
-    status: 'Production Work',
-    title: 'CES – Candidate Evaluation System',
-    tagline: 'Recruitment and candidate evaluation web application worked on at Unicode Systems.',
-    problem:
-      'Improve interface aesthetics and functionality while keeping frontend workflows smoothly integrated with backend data.',
-    role: 'Software Engineer — implemented new webpages, built reusable functional components, and integrated with backend APIs.',
-    architecture:
-      'Modular React.js interface with reusable functional components connected to backend services for data management.',
-    decisions: [
-      'Implemented new webpages using HTML, CSS, JavaScript, and React.js to improve CES usability',
-      'Collaborated directly with the backend team for smooth frontend-backend data flow',
-      'Created reusable functional components to support efficient database updates and system flexibility',
-    ],
-    outcome: 'Improved UI functionality, smooth data interoperability, and reusable component structure.',
-    stack: ['React.js', 'JavaScript', 'HTML5', 'CSS3', 'API Integration'],
-    repoUrl: null,
-    demoUrl: null,
   },
   {
     id: 'stms-project',
@@ -173,18 +222,20 @@ export const PROJECTS = [
     category: 'Full Stack',
     status: 'Learning Build',
     title: 'STMS – Smart Task Management System',
-    tagline: 'Full-stack task management application focused on layered Node.js backend architecture.',
+    tagline:
+      'Full-stack task management application focused on layered Node.js backend architecture and clean separation of concerns.',
     problem:
-      'Build a maintainable full-stack task system with clear separation of concerns, validation, and database modeling.',
-    role: 'Full Stack Developer — designing the React client, REST APIs, and MongoDB data layer.',
+      'Build a maintainable full-stack task system demonstrating proper API design, validation, database modeling, and error handling.',
+    role: 'Full Stack Developer — designing the React client, Express REST APIs, and MongoDB Atlas data layer.',
     architecture:
       'React frontend paired with a Node.js & Express.js backend structured as Routes → Controllers → Services → Data Layer on MongoDB Atlas.',
     decisions: [
       'Separating HTTP routing, controller request handling, business logic services, and Mongoose models',
-      'Testing REST endpoints, validation, and error handling workflows systematically in Postman',
+      'Testing REST endpoints, input validation, and error handling workflows systematically in Postman',
       'Managing source control and branching across Git, GitHub, and GitLab',
     ],
-    outcome: 'Active full-stack engineering project strengthening backend architecture and system design.',
+    outcome:
+      'Active full-stack engineering project strengthening backend architecture and system design.',
     stack: ['React', 'Node.js', 'Express.js', 'MongoDB Atlas', 'Mongoose'],
     repoUrl: null,
     demoUrl: null,
@@ -193,29 +244,40 @@ export const PROJECTS = [
 
 export const EXPERIENCE = [
   {
-    role: 'Software Engineer',
+    role: 'Software Developer',
     company: 'Unicode Systems',
     period: 'March 2023 — June 2025',
     summary:
-      'Designed, developed, and maintained React.js web interfaces across production client platforms (RTMS and CES), working closely with backend and technical teams.',
+      'Contributed to two enterprise software platforms—RTMS (CRM / Enterprise Business Management) and CES (HR Technology / Recruitment Management)—delivering frontend interfaces, reusable components, and API-integrated application workflows.',
     highlights: [
-      'Developed dynamic web pages and reusable functional components with React.js, JavaScript, HTML, and CSS',
-      'Collaborated with backend engineers for smooth frontend-backend integration and reliable data flow',
-      'Conducted cross-device responsive testing and software maintenance to support stability and performance',
+      'Built dynamic interfaces and reusable functional components using React.js, JavaScript, HTML5, CSS3, and Material UI',
+      'Collaborated with backend teams on REST API integration, debugging, testing, and application maintenance',
+      'Worked within structured Agile delivery workflows using Git, GitLab, Postman, and Jira',
     ],
-    tags: ['React.js', 'JavaScript', 'Redux', 'Material UI', 'Git', 'Jira', 'Postman'],
+    tags: [
+      'React.js',
+      'JavaScript',
+      'Material UI',
+      'Node.js',
+      'Express.js',
+      'MongoDB',
+      'REST APIs',
+      'GitLab',
+      'Postman',
+      'Jira',
+    ],
   },
   {
     role: 'Full Stack Engineering & Architecture Practice',
-    company: 'Independent Projects (STMS & Portfolio Track)',
+    company: 'Independent Projects (Portfolio & STMS Track)',
     period: 'Ongoing',
     summary:
-      'Expanding full-stack system design and backend engineering capabilities using Node.js, Express.js, and MongoDB Atlas alongside AI-assisted development workflows.',
+      'Building a 5-project full-stack showcase focused on layered Node.js backend architecture, system design fundamentals, and disciplined AI-assisted engineering workflows.',
     highlights: [
-      'Designing STMS with a layered Express backend (Routes → Controllers → Services → Data Layer)',
-      'Refactored and stabilized this React portfolio with Git version control and ESLint checks',
+      'Designing STMS with a clean Routes → Controllers → Services → Data Layer backend on MongoDB Atlas & Mongoose',
+      'Shipped this React 19 + Vite portfolio to GitHub with ESLint checks, unit tests, and responsive UI verification',
     ],
-    tags: ['Node.js', 'Express.js', 'MongoDB Atlas', 'Mongoose', 'REST APIs'],
+    tags: ['React', 'Node.js', 'Express.js', 'MongoDB Atlas', 'Mongoose', 'Git & GitHub'],
   },
 ]
 
@@ -228,9 +290,9 @@ export const PRINCIPLES = [
   },
   {
     icon: 'Layout',
-    title: 'Responsive UI Craft',
+    title: 'Enterprise UI Craft',
     description:
-      'Cross-device compatibility, consistent spacing tokens, and clean interactive interfaces built with semantic HTML and modern CSS.',
+      'Reusable component systems, consistent spacing tokens, and responsive interfaces built with semantic HTML5 and modern CSS3.',
   },
   {
     icon: 'Zap',

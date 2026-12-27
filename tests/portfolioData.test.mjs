@@ -2,6 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {
   ABOUT_DATA,
+  ENTERPRISE_CASE_STUDIES,
   EXPERIENCE,
   HERO_HIGHLIGHTS,
   PRINCIPLES,
@@ -10,13 +11,14 @@ import {
   TECH_GROUPS,
 } from '../src/data/portfolioData.js'
 
-const FORBIDDEN_PLACEHOLDERS = [
+const FORBIDDEN_STRINGS = [
   'Name Here',
   '[Company Name]',
   '[YYYY - YYYY]',
   'your-handle',
   'hello@seniorportfolio.dev',
   'sub-200ms',
+  'video networking',
 ]
 
 test('PROFILE has verified identity and valid links', () => {
@@ -45,6 +47,25 @@ test('TECH_GROUPS and PRINCIPLES have non-empty entries', () => {
   }
 })
 
+test('ENTERPRISE_CASE_STUDIES includes RTMS and CES with all 6 required sections', () => {
+  assert.equal(ENTERPRISE_CASE_STUDIES.length, 2)
+  const ids = new Set()
+
+  for (const study of ENTERPRISE_CASE_STUDIES) {
+    assert.ok(!ids.has(study.id), `Duplicate study id: ${study.id}`)
+    ids.add(study.id)
+    assert.equal(study.company, 'Unicode Systems')
+    assert.equal(study.role, 'Software Developer')
+    assert.ok(study.title && study.domain)
+    assert.ok(study.businessOverview)
+    assert.ok(Array.isArray(study.businessObjectives) && study.businessObjectives.length >= 3)
+    assert.ok(Array.isArray(study.functionalAreas) && study.functionalAreas.length >= 5)
+    assert.ok(Array.isArray(study.contributions) && study.contributions.length >= 3)
+    assert.ok(Array.isArray(study.stack) && study.stack.length >= 5)
+    assert.ok(study.verificationNote)
+  }
+})
+
 test('PROJECTS have unique IDs, valid categories, and complete fields', () => {
   const ids = new Set()
   const validCategories = new Set(['Frontend', 'Full Stack'])
@@ -67,21 +88,22 @@ test('EXPERIENCE has verified timeline entries', () => {
   }
 })
 
-test('portfolioData contains no leftover placeholder strings', () => {
+test('portfolioData contains no forbidden placeholders or unverified claims', () => {
   const serialized = JSON.stringify({
     PROFILE,
     HERO_HIGHLIGHTS,
     ABOUT_DATA,
     TECH_GROUPS,
+    ENTERPRISE_CASE_STUDIES,
     PROJECTS,
     EXPERIENCE,
     PRINCIPLES,
-  })
+  }).toLowerCase()
 
-  for (const placeholder of FORBIDDEN_PLACEHOLDERS) {
+  for (const forbidden of FORBIDDEN_STRINGS) {
     assert.ok(
-      !serialized.includes(placeholder),
-      `Unexpected placeholder found in portfolioData: ${placeholder}`
+      !serialized.includes(forbidden.toLowerCase()),
+      `Unexpected string found in portfolioData: ${forbidden}`
     )
   }
 })

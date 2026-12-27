@@ -1,9 +1,21 @@
 import { useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
-import { ChevronRight, Database, ExternalLink, Layers, Rocket } from 'lucide-react'
+import {
+  Building2,
+  CheckCircle2,
+  ChevronRight,
+  ClipboardCheck,
+  ExternalLink,
+  Layers,
+  Rocket,
+  ShieldCheck,
+  Target,
+  Users,
+  Workflow,
+} from 'lucide-react'
 import SpotlightCard from '../components/ui/SpotlightCard'
 import { GitHubIcon } from '../components/ui/SocialIcons'
-import { PROJECTS } from '../data/portfolioData'
+import { ENTERPRISE_CASE_STUDIES, PROJECTS } from '../data/portfolioData'
 
 const CATEGORIES = ['All', 'Frontend', 'Full Stack']
 
@@ -13,10 +25,13 @@ const ROADMAP_STEPS = [
   { step: '03–05', label: 'Upcoming Full Stack Builds', state: 'Planned' },
 ]
 
+const ENTERPRISE_ICONS = {
+  Building2,
+  Users,
+}
+
 const PROJECT_ICONS = {
   'developer-portfolio': Rocket,
-  'rtms-project': Database,
-  'ces-project': Layers,
   'stms-project': Layers,
 }
 
@@ -44,17 +59,163 @@ const Projects = () => {
       className="section"
       initial={{ opacity: 0, y: 24 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.12 }}
+      viewport={{ once: true, amount: 0.08 }}
       transition={{ duration: 0.5 }}
     >
       <div className="container">
         <div className="section-header">
-          <span className="section-eyebrow">03 · Work &amp; Roadmap</span>
-          <h2>Featured Projects</h2>
+          <span className="section-eyebrow">03 · Enterprise &amp; Personal Work</span>
+          <h2>Project Case Studies</h2>
           <p>
-            Selected production work and active full-stack builds—showcasing verified React
-            engineering alongside my ongoing backend architecture projects.
+            Enterprise software systems built at Unicode Systems alongside my active full-stack
+            showcase projects.
           </p>
+        </div>
+
+        {/* Enterprise Case Studies (Unicode Systems) */}
+        <div className="subsection-head">
+          <div>
+            <span className="subsection-kicker">Unicode Systems · Professional Experience</span>
+            <h3>Enterprise Software Case Studies</h3>
+          </div>
+          <span className="subsection-note">
+            Structured from verified project scope &amp; contributions
+          </span>
+        </div>
+
+        <div className="enterprise-grid">
+          {ENTERPRISE_CASE_STUDIES.map((study, index) => {
+            const StudyIcon = ENTERPRISE_ICONS[study.icon] || Building2
+            const isSky = study.accent === 'sky'
+            const spotlightColor = isSky
+              ? 'rgba(56, 189, 248, 0.16)'
+              : 'rgba(0, 212, 170, 0.16)'
+
+            return (
+              <SpotlightCard
+                key={study.id}
+                as="article"
+                spotlightColor={spotlightColor}
+                initial={{ opacity: 0, y: 22 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{ duration: 0.45, delay: index * 0.1 }}
+                whileHover={{ y: -4 }}
+                className={`enterprise-card ${
+                  isSky ? 'enterprise-card--sky' : 'enterprise-card--cyan'
+                }`}
+              >
+                <div className="enterprise-body">
+                  {/* 1. Project Title & Domain */}
+                  <div className="enterprise-top">
+                    <div className="enterprise-id-row">
+                      <span
+                        className={`enterprise-icon ${
+                          isSky ? 'enterprise-icon--sky' : 'enterprise-icon--cyan'
+                        }`}
+                        aria-hidden="true"
+                      >
+                        <StudyIcon size={22} />
+                      </span>
+                      <div>
+                        <span className="enterprise-code">{study.code}</span>
+                        <span className="enterprise-company">
+                          {study.company} · {study.role}
+                        </span>
+                      </div>
+                    </div>
+
+                    <span
+                      className={`domain-pill ${
+                        isSky ? 'domain-pill--sky' : 'domain-pill--cyan'
+                      }`}
+                    >
+                      {study.domain}
+                    </span>
+                  </div>
+
+                  <h3 className="enterprise-title">{study.title}</h3>
+
+                  {/* 2. Business Overview */}
+                  <div className="case-block">
+                    <h4 className="case-label">
+                      <ClipboardCheck size={14} />
+                      Business Overview
+                    </h4>
+                    <p className="muted-text">{study.businessOverview}</p>
+                  </div>
+
+                  {/* 3. Business Objectives */}
+                  <div className="case-block">
+                    <h4 className="case-label">
+                      <Target size={14} />
+                      Business Objectives
+                    </h4>
+                    <ul className="case-list">
+                      {study.businessObjectives.map((objective) => (
+                        <li key={objective}>{objective}</li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  {/* 4. Major Functional Areas */}
+                  <div className="case-block">
+                    <h4 className="case-label">
+                      <Workflow size={14} />
+                      Major Functional Areas
+                    </h4>
+                    <div className="functional-grid">
+                      {study.functionalAreas.map((area) => (
+                        <span key={area} className="functional-pill">
+                          {area}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* 5. My Role & Contributions */}
+                  <div className="case-block">
+                    <h4 className="case-label">
+                      <CheckCircle2 size={14} />
+                      My Role &amp; Contributions ({study.role})
+                    </h4>
+                    <ul className="case-list case-list--checks">
+                      {study.contributions.map((item) => (
+                        <li key={item}>{item}</li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  {/* 6. Technology Stack */}
+                  <div className="case-block case-block--footer">
+                    <h4 className="case-label">
+                      <Layers size={14} />
+                      Technology Stack
+                    </h4>
+                    <div className="project-stack">
+                      {study.stack.map((tech) => (
+                        <span key={tech} className="stack-tag">
+                          {tech}
+                        </span>
+                      ))}
+                    </div>
+                    <p className="case-verification">
+                      <ShieldCheck size={13} />
+                      <span>{study.verificationNote}</span>
+                    </p>
+                  </div>
+                </div>
+              </SpotlightCard>
+            )
+          })}
+        </div>
+
+        {/* Active & Upcoming Showcase Builds */}
+        <div className="subsection-head subsection-head--spaced">
+          <div>
+            <span className="subsection-kicker">GitHub Showcase · 5-Project Track</span>
+            <h3>Active &amp; Upcoming Builds</h3>
+          </div>
         </div>
 
         <div className="roadmap-strip" aria-label="5-project showcase roadmap">
@@ -84,7 +245,7 @@ const Projects = () => {
           ))}
         </div>
 
-        <div className="filter-bar" role="tablist" aria-label="Filter projects by category">
+        <div className="filter-bar" role="tablist" aria-label="Filter showcase builds by category">
           {CATEGORIES.map((category) => {
             const isActive = selectedCategory === category
             return (
